@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider, focusManager, useQueryClient } from '@tanstack/react-query';
 import * as Notifications from 'expo-notifications';
-import { router, Stack, useSegments } from 'expo-router';
+import { router, Stack, useRootNavigationState, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef } from 'react';
@@ -15,6 +15,10 @@ import { registerForPush } from '@/lib/push';
 import { colors } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => null);
+
+// A screen that throws shows Expo Router's "Something went wrong / Try again"
+// screen instead of closing the app.
+export { ErrorBoundary } from 'expo-router';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 30_000 } },
@@ -38,13 +42,16 @@ export default function RootLayout() {
   );
 }
 
-const AUTH_SCREENS = ['sign-in', 'sign-up', 'forgot'];
+// "auth" is where Google sign-in returns to; it sends the person on by itself.
+const AUTH_SCREENS = ['sign-in', 'sign-up', 'forgot', 'auth'];
 
 function Gate() {
   const { status } = useAuth();
   const signedIn = status === 'signedIn';
   const segments = useSegments();
   const onAuthScreen = AUTH_SCREENS.includes(String(segments[0] || ''));
+  // Navigating before the navigator is ready throws (and closes a release build).
+  const navReady = !!useRootNavigationState()?.key;
 
   useEffect(() => {
     if (status !== 'loading') SplashScreen.hideAsync().catch(() => null);
@@ -54,8 +61,8 @@ function Gate() {
   // (Left to itself the router falls back to the first screen it is allowed
   // to show, which is "Reset password".)
   useEffect(() => {
-    if (status === 'signedOut' && !onAuthScreen) router.replace('/sign-in');
-  }, [status, onAuthScreen]);
+    if (navReady && status === 'signedOut' && !onAuthScreen) router.replace('/sign-in');
+  }, [navReady, status, onAuthScreen]);
 
   if (status === 'loading') return null;
 
@@ -71,6 +78,11 @@ function Gate() {
           contentStyle: { backgroundColor: colors.bg },
           headerBackButtonDisplayMode: 'minimal',
         }}>
+        <Stack.Protected guard={!signedIn}>
+          <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+          <Stack.Screen name="sign-up" options={{ title: 'Create account' }} />
+          <Stack.Screen name="forgot" options={{ title: 'Reset password' }} />
+        </Stack.Protected>
         <Stack.Protected guard={signedIn}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="entry/[id]" options={{ title: 'Entry' }} />
@@ -86,11 +98,7 @@ function Gate() {
           <Stack.Screen name="profile" options={{ title: 'My profile' }} />
           <Stack.Screen name="delete-account" options={{ title: 'Delete account' }} />
         </Stack.Protected>
-        <Stack.Protected guard={!signedIn}>
-          <Stack.Screen name="sign-in" options={{ headerShown: false }} />
-          <Stack.Screen name="sign-up" options={{ title: 'Create account' }} />
-          <Stack.Screen name="forgot" options={{ title: 'Reset password' }} />
-        </Stack.Protected>
+        <Stack.Screen name="auth" options={{ headerShown: false }} />
       </Stack>
     </FairProvider>
   );
