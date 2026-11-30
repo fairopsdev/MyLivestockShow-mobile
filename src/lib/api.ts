@@ -37,8 +37,8 @@ function messageFrom(data: any, status: number) {
   return (typeof e === 'string' && e) || e?.message || data?.message || data?.detail || `Something went wrong (${status}).`;
 }
 
-async function request<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
-  const hadToken = !!token;
+async function request<T>(path: string, init: { method?: string; body?: unknown; signedIn?: boolean } = {}): Promise<T> {
+  const useToken = init.signedIn !== false && !!token;
   let res: Response;
   try {
     res = await fetch(`${API_URL}/api/apps/${APP_ID}${path}`, {
@@ -48,7 +48,7 @@ async function request<T>(path: string, init: { method?: string; body?: unknown 
         'Content-Type': 'application/json',
         'X-App-Id': APP_ID,
         'X-Base44-App-Url': WEB_URL,
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(useToken ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: init.body === undefined ? undefined : JSON.stringify(init.body),
     });
@@ -63,7 +63,7 @@ async function request<T>(path: string, init: { method?: string; body?: unknown 
     data = { message: text };
   }
   if (!res.ok) {
-    if (res.status === 401 && hadToken) onSignedOut?.();
+    if (res.status === 401 && useToken) onSignedOut?.();
     throw new ApiError(messageFrom(data, res.status), res.status);
   }
   if (data && typeof data === 'object' && typeof data.error === 'string' && data.error) {
@@ -75,6 +75,11 @@ async function request<T>(path: string, init: { method?: string; body?: unknown 
 /** Call a Fair Central backend function. */
 export function call<T = any>(name: string, payload: Record<string, unknown> = {}) {
   return request<T>(`/functions/${name}`, { method: 'POST', body: payload });
+}
+
+/** A public Fair Central function, without the sign-in (the Show Day announcer screen). */
+export function callPublic<T = any>(name: string, payload: Record<string, unknown> = {}) {
+  return request<T>(`/functions/${name}`, { method: 'POST', body: payload, signedIn: false });
 }
 
 export type AccountUser = { id: string; email: string; full_name?: string; first_name?: string; last_name?: string; data?: Record<string, any> };

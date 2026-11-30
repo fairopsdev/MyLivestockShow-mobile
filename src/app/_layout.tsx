@@ -44,12 +44,14 @@ export default function RootLayout() {
 
 // "auth" is where Google sign-in returns to; it sends the person on by itself.
 const AUTH_SCREENS = ['sign-in', 'sign-up', 'forgot', 'auth'];
+// Screens anyone can open without signing in: the Show Day announcer board for the PA booth or a TV.
+const PUBLIC_SCREENS = ['announcer'];
 
 function Gate() {
   const { status } = useAuth();
   const signedIn = status === 'signedIn';
   const segments = useSegments();
-  const onAuthScreen = AUTH_SCREENS.includes(String(segments[0] || ''));
+  const onAuthScreen = [...AUTH_SCREENS, ...PUBLIC_SCREENS].includes(String(segments[0] || ''));
   // Navigating before the navigator is ready throws (and closes a release build).
   const navReady = !!useRootNavigationState()?.key;
 
@@ -97,7 +99,10 @@ function Gate() {
           <Stack.Screen name="settings/notifications" options={{ title: 'Notification settings' }} />
           <Stack.Screen name="profile" options={{ title: 'My profile' }} />
           <Stack.Screen name="delete-account" options={{ title: 'Delete account' }} />
+          {/* Show Day: its own stack (ring, gate, placings) for ring stewards. */}
+          <Stack.Screen name="showday" options={{ headerShown: false }} />
         </Stack.Protected>
+        <Stack.Screen name="announcer" options={{ headerShown: false }} />
         <Stack.Screen name="auth" options={{ headerShown: false }} />
       </Stack>
     </FairProvider>

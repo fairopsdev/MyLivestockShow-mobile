@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { WEB_URL } from '@/lib/config';
 import { useAccount, useConversations, useDocuments, useNotifications } from '@/lib/data';
 import { colors } from '@/lib/theme';
+import { useShowDayFairs } from '@/showday/lib/data';
 
 export default function Me() {
   const { user, signOut } = useAuth();
@@ -16,6 +17,9 @@ export default function Me() {
   const docs = useDocuments();
   const notes = useNotifications();
   const account = useAccount();
+  // Only ring stewards and fair staff have Show Day fairs; for everyone else this list is empty.
+  const showDay = useShowDayFairs();
+  const runsShowDay = (showDay.data?.fairs || []).length > 0;
   const unreadMsgs = (convs.data || []).filter((c) => c.unread).length;
   const toSign = (docs.data || []).filter((d) => ['sent', 'delivered'].includes(d.status)).length;
   const cart = (account.data?.entries || []).filter((e) => e.status === 'cart').length;
@@ -35,6 +39,15 @@ export default function Me() {
         <Row icon="chatbubbles" title="Messages" subtitle="Talk to the show office" right={count(unreadMsgs)} onPress={() => router.push('/messages')} />
         <Row icon="create" title="Documents to sign" right={count(toSign)} onPress={() => router.push('/documents')} last />
       </Card>
+
+      {runsShowDay ? (
+        <>
+          <SectionTitle>Show Day</SectionTitle>
+          <Card style={{ padding: 0 }}>
+            <Row icon="flag" title="Run the ring" subtitle="Call classes, check in and scratch at the gate, post placings" onPress={() => router.push('/showday')} last />
+          </Card>
+        </>
+      ) : null}
 
       <SectionTitle>Notifications</SectionTitle>
       <Card style={{ padding: 0 }}>

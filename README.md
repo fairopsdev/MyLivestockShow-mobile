@@ -74,6 +74,13 @@ src/app/            screens (Expo Router: each file is a route)
   enter/            pick a show → entry wizard
   entry/[id]        entry detail
   messages/         conversations with the show office
+  showday/          Show Day for ring stewards and fair staff (ring, gate, placings)
+  announcer.tsx    public announcer board (no sign-in)
 src/components/     shared UI
 src/lib/            API client, auth, push, data hooks, formatting
+src/showday/        Show Day's own data hooks, fair choice, UI kit and theme
 ```
+
+## Show Day
+
+Show Day is the ring-running app for stewards and fair staff, folded into this app. It lives under `src/app/showday/` and `src/showday/`, and signs in with the same Fair Central account. The **Show Day** entry appears on the Me tab only for accounts with a Show Day fair (stewards and staff); exhibitors don't see it. The announcer board is at `/announcer?fair=<fair name or id>` and needs no sign-in.
