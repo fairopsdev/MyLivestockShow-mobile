@@ -64,3 +64,29 @@ export const gateAction = (org: string, entryId: string, action: string, extra: 
 /** Turn exhibitors' phone notifications for a show on or off. */
 export const setShowNotifications = (org: string, showId: string, enabled: boolean) =>
   call<{ show_id: string; notifications: boolean }>('showDay', { action: 'setNotifications', organization_id: org, show_id: showId, enabled });
+
+// ---- Class breaks (Class Builder). Entry staff only: the server checks Entry access. ----
+
+export type Department = { id: string; name: string; species: string };
+
+/** The departments of a show, with their ids (the Class Builder works per department). */
+export const useDepartments = (org?: string, showId?: string) =>
+  useQuery({
+    queryKey: ['showday', 'departments', org || '', showId || ''],
+    enabled: !!org && !!showId,
+    retry: false,
+    queryFn: async () => (await call<{ departments: Department[] }>('showDay', { action: 'departments', organization_id: org, show_id: showId })).departments,
+  });
+
+/** Any Class Builder action (load, preview_*, apply, undo, recalculate, ...). */
+export const breakCall = <T = any>(org: string, payload: Record<string, unknown>) =>
+  call<T>('classBuilder', { organization_id: org, ...payload });
+
+/** A department's entries, classes and recent class-break runs. */
+export const useBreakLoad = (org?: string, showId?: string, deptId?: string) =>
+  useQuery({
+    queryKey: ['showday', 'breaks', org || '', showId || '', deptId || ''],
+    enabled: !!org && !!showId && !!deptId,
+    retry: false,
+    queryFn: () => breakCall(org as string, { action: 'load', show_id: showId, department_id: deptId }),
+  });

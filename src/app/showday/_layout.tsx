@@ -21,6 +21,7 @@ export default function ShowDayLayout() {
         <Stack.Screen name="fairs" options={{ title: 'Choose a fair' }} />
         <Stack.Screen name="ring/[id]" options={{ title: 'Ring' }} />
         <Stack.Screen name="class/[id]" options={{ title: 'Class' }} />
+        <Stack.Screen name="breaks/[showId]" options={{ title: 'Class breaks' }} />
       </Stack>
     </FairProvider>
   );

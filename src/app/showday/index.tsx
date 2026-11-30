@@ -44,6 +44,8 @@ export default function Home() {
   }
 
   const list = shows.data || [];
+  // Class breaks are for entry staff (admins and staff), not ring stewards.
+  const canBreak = fair.role === 'admin' || fair.role === 'staff';
   return (
     <Screen refreshing={shows.isRefetching} onRefresh={() => shows.refetch()}>
       {header}
@@ -79,6 +81,9 @@ export default function Home() {
               </Card>
             );
           })}
+          {canBreak ? (
+            <Button title="Class breaks" variant="secondary" onPress={() => router.push({ pathname: '/showday/breaks/[showId]', params: { showId: show.id } })} />
+          ) : null}
         </View>
       ))}
     </Screen>
