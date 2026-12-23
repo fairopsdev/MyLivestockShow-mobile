@@ -8,13 +8,22 @@ The app has no backend of its own. It calls the same Fair Central (Base44) backe
 | --- | --- |
 | Sign in, sign up, reset password | Base44 auth (`/auth/login`, `/auth/register`, `/auth/verify-otp`, …) |
 | Home, Entries, entry detail, profile | `exhibitorPortal` (`account`, `fair`, `profile`, `saveAccount`) |
-| Enter a show (wizard), cart | `exhibitorPortal` (`wizard`, `removeCartEntry`), `createEntry`, `entryCheckout`, `publicDirectory` |
+| Enter a show (wizard), cart | `exhibitorPortal` (`wizard`, `removeCartEntry`), `createEntry`, `entryCheckout` (`merchant_info`, `tickets`, `create`, `confirm`), `publicDirectory` |
+| Clubs, a leader's claim code | `exhibitorPortal` (`clubs`, `sharing`, `setClub`, `claimStudent`) |
+| Help, assistant, talk to a person | `helpCenter` (`chatStatus`, `ask`), `adminAssistant` (`status`, `ask`), `support` (`create`) |
 | Weigh-in | `entryWeighIn` (`myEntries`, `submit`), `files` (scale photos) |
 | Live ring | `mobileApp` (`myRing`) |
 | Results | `exhibitorPortal` (`results`) |
 | Messages | `fairMessages` (`mine`, `myThread`, `myCreate`, `myReply`) |
 | Documents to sign | `signatures` (`mine`, `signSession`, `myDownload`) |
 | Notifications, settings, delete account | `mobileApp` |
+
+Entering works like the website: livestock or creative arts first when a show
+has both, no animal for creative arts (an optional item description instead),
+the show's age and special groups for creative arts, and classes placed straight
+in a department skip the division step. The cart shows the show's sales tax and
+offers exhibitor-only tickets paid with the entries. Home lists premiums and
+checks once a fair publishes them, and premium sale purchases.
 
 Push notifications are sent by Fair Central (`shared/push.ts`, `pushEvents`) through Expo's push service, which delivers to Apple and Google. They go out when:
 

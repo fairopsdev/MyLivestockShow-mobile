@@ -9,7 +9,7 @@ import { accountName } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useAccount, useConversations, useDocuments, useFairsData, useNotifications, useRings, useWeighIn } from '@/lib/data';
 import { useCurrentFair } from '@/lib/fair';
-import { ago, entryTitle, placingText } from '@/lib/format';
+import { ago, date, entryTitle, money, placingText } from '@/lib/format';
 import { pushPermission, registerForPush, type PushState } from '@/lib/push';
 import { colors, radius, space } from '@/lib/theme';
 
@@ -83,6 +83,11 @@ export default function Home() {
     .flatMap((q, i) => (q.data?.entries || []).filter((e) => e.result).map((e) => ({ ...e, fairName: scope[i]?.name })))
     .sort((a, b) => (b.created_date || '').localeCompare(a.created_date || ''))
     .slice(0, allMode ? 5 : 3);
+  // Premiums (once a fair publishes them) and premium sale purchases, for the fairs in view.
+  const inView = new Set(ids);
+  const premiums = (account.data?.premiums || []).filter((p) => inView.has(p.organization_id));
+  const purchases = (account.data?.premium_sale || []).filter((p) => inView.has(p.organization_id));
+  const fairNameOf = (id: string) => scope.find((f) => f.id === id)?.name || '';
   const first = accountName(user).first;
   const unread = notes.data?.unread || 0;
 
@@ -171,6 +176,43 @@ export default function Home() {
         </>
       ) : null}
 
+      {premiums.length ? (
+        <>
+          <SectionTitle>Premiums</SectionTitle>
+          <Card style={{ padding: 0 }}>
+            {premiums.map((p, i) => (
+              <View key={p.show_id} style={[s.premRow, i < premiums.length - 1 && s.rowLine]}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: space.sm }}>
+                  <Text style={s.premShow} numberOfLines={2}>{p.show_name}{allMode ? ` · ${fairNameOf(p.organization_id)}` : ''}</Text>
+                  <Text style={s.premTotal}>{money(p.total)}</Text>
+                </View>
+                {p.added_money > 0 ? <Muted>{money(p.premiums)} premiums + {money(p.added_money)} added money</Muted> : null}
+                {p.checks.length ? p.checks.map((c, j) => (
+                  <Muted key={j}>Check {c.check_number ? `#${c.check_number} ` : ''}{money(c.amount)}{c.check_date ? ` · ${date(c.check_date)}` : ''}{c.payee ? ` · to ${c.payee}` : ''}</Muted>
+                )) : <Muted>No check written yet.</Muted>}
+              </View>
+            ))}
+          </Card>
+        </>
+      ) : null}
+
+      {purchases.length ? (
+        <>
+          <SectionTitle>Premium sale purchases</SectionTitle>
+          <Card style={{ padding: 0 }}>
+            {purchases.map((p, i) => (
+              <View key={`${p.organization_id}-${p.buyer_name}`} style={[s.premRow, i < purchases.length - 1 && s.rowLine]}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: space.sm }}>
+                  <Text style={s.premShow} numberOfLines={2}>{p.buyer_name || 'Buyer'} · {p.lots} {p.lots === 1 ? 'lot' : 'lots'}</Text>
+                  <Text style={s.premTotal}>{money(p.total_purchased)}</Text>
+                </View>
+                <Muted>{allMode ? `${fairNameOf(p.organization_id)} · ` : ''}{p.balance > 0 ? `${money(p.balance)} still owed` : 'Paid in full'}</Muted>
+              </View>
+            ))}
+          </Card>
+        </>
+      ) : null}
+
       {!account.isLoading && !entries.length ? (
         <Empty icon="ribbon-outline" title="No entries yet" body="Find your fair's show and enter in a few taps."
           action={<Button title="Enter a show" icon="add" onPress={() => router.push('/enter')} />} />
@@ -215,4 +257,8 @@ const s = StyleSheet.create({
   action: { flex: 1, backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, paddingVertical: space.md, alignItems: 'center', gap: 6 },
   actionText: { fontSize: 12, fontWeight: '700', color: colors.navy, textAlign: 'center' },
   more: { color: colors.navy, fontWeight: '700', fontSize: 14 },
+  premRow: { padding: space.md, gap: 2 },
+  rowLine: { borderBottomWidth: 0.5, borderBottomColor: colors.line },
+  premShow: { flex: 1, fontSize: 16, fontWeight: '700', color: colors.navy },
+  premTotal: { fontSize: 16, fontWeight: '800', color: colors.green },
 });
