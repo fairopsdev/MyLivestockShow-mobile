@@ -4,6 +4,7 @@ export type Result = {
   id: string; organization_id: string; show_id: string | null; class_id: string | null; entry_id: string | null;
   exhibitor_id: string | null; placing: number | null; award: string | null; premium: number | null;
   points: number | null; is_champion: boolean | null; champion_type: string | null; comments: string | null;
+  added_money?: number | null;
   class_name?: string; department_name?: string; exhibitor_name?: string; animal_name?: string;
 };
 
@@ -15,6 +16,9 @@ export type Entry = {
   exhibitor_name: string | null; animal_name: string | null; admin_notes: string | null; order_id: string | null;
   late_fee: number | null; weight: number | null; weight_status: string | null; check_in_date: string | null;
   created_date: string;
+  /** livestock | creative (creative arts), from the server. */
+  kind?: 'livestock' | 'creative';
+  item_description?: string | null; age_group?: string | null; special_group?: string | null;
   payment?: { status: string; method: string; order_number: string; total: number; amount_paid: number } | null;
   result?: Result | null;
 };
@@ -32,11 +36,24 @@ export type Exhibitor = {
 
 export type Animal = { id: string; name?: string; breed?: string; sex?: string; ear_tag?: string; birth_date?: string };
 
+/** A show's premiums for this family, once the fair publishes them, with the checks written. */
+export type Premium = {
+  organization_id: string; show_id: string; show_name: string; premiums: number; added_money: number; total: number;
+  checks: { check_number: string | number; amount: number; check_date: string; payee: string }[];
+};
+
+/** Premium sale (livestock sale) purchases as a buyer, from the fair's buyer records. */
+export type PremiumSalePurchase = {
+  organization_id: string; buyer_name: string; lots: number; total_purchased: number; total_paid: number; balance: number;
+};
+
 export type Account = {
   fairs: Fair[];
   entries: Entry[];
   results: Result[];
   passes: { id: string; organization_id: string; pass_code: string; person_name: string; event_name: string; wallet_pass_url?: string }[];
+  premiums?: Premium[];
+  premium_sale?: PremiumSalePurchase[];
 };
 
 export type FairData = {

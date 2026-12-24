@@ -68,5 +68,5 @@ const WEIGHT: Record<string, Tone> = {
 
 export const weightTone = (status: string): Tone => WEIGHT[status] || WEIGHT.not_weighed;
 
-export const entryTitle = (e: { animal_name?: string | null; exhibitor_name?: string | null; entry_number?: string | number | null }) =>
-  e.animal_name || e.exhibitor_name || (e.entry_number ? `Entry #${e.entry_number}` : 'Entry');
+export const entryTitle = (e: { animal_name?: string | null; item_description?: string | null; exhibitor_name?: string | null; entry_number?: string | number | null }) =>
+  e.animal_name || e.item_description || e.exhibitor_name || (e.entry_number ? `Entry #${e.entry_number}` : 'Entry');

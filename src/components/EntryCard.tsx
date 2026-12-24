@@ -19,6 +19,8 @@ export function EntryCard({ entry: e }: { entry: Entry }) {
       <Muted numberOfLines={2}>{[e.class_name, e.department_name].filter(Boolean).join(' · ')}{e.exhibitor_name && e.animal_name ? ` · ${e.exhibitor_name}` : ''}</Muted>
       <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap' }}>
         <Badge label={tone.label} fg={tone.fg} bg={tone.bg} />
+        {e.kind === 'creative' ? <Badge label="Creative arts" fg="#6D28D9" bg="#F3EEFE" /> : null}
+        {e.age_group || e.special_group ? <Badge label={[e.age_group, e.special_group].filter(Boolean).join(' · ')} fg={colors.navy} bg={colors.bg} /> : null}
         {showWeight ? <Badge label={`${e.weight ?? ''} lb · ${w.label}`} fg={w.fg} bg={w.bg} /> : null}
       </View>
     </Card>

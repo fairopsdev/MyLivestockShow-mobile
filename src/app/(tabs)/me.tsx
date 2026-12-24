@@ -45,7 +45,7 @@ export default function Me() {
       <SectionTitle>More</SectionTitle>
       <Card style={{ padding: 0 }}>
         <Row icon="globe" title="Open Fair Central on the web" onPress={() => WebBrowser.openBrowserAsync(`${WEB_URL}/account`)} />
-        <Row icon="help-buoy" title="Help" onPress={() => WebBrowser.openBrowserAsync(`${WEB_URL}/help`)} />
+        <Row icon="help-buoy" title="Help" subtitle="Ask a question or talk to a person" onPress={() => router.push('/help')} />
         <Row icon="log-out" title="Sign out" onPress={() => Alert.alert('Sign out?', 'This phone will stop getting your notifications.', [
           { text: 'Cancel', style: 'cancel' },
           { text: 'Sign out', style: 'destructive', onPress: () => signOut() },
