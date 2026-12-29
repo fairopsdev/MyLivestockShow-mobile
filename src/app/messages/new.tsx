@@ -25,6 +25,7 @@ export default function NewMessage() {
   const [topic, setTopic] = useState(p.entry_id ? 'entries' : 'general');
   const [subject, setSubject] = useState(p.subject || '');
   const [body, setBody] = useState('');
+  const [location, setLocation] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -35,7 +36,7 @@ export default function NewMessage() {
     setBusy(true);
     try {
       const res = await call<{ conversation: { id: string } }>('fairMessages', {
-        action: 'myCreate', organization_id: orgId, subject: subject.trim(), body: body.trim(), category: topic,
+        action: 'myCreate', organization_id: orgId, subject: subject.trim(), body: body.trim(), category: topic, location: location.trim(),
         entry_id: p.entry_id || undefined, show_id: p.show_id || undefined,
       });
       qc.invalidateQueries({ queryKey: keys.conversations });
@@ -50,6 +51,7 @@ export default function NewMessage() {
 
   return (
     <Screen>
+      <Notice tone="error" icon="medkit">In an emergency, call 911. For something urgent at the fair, find a staff member or go to the fair office.</Notice>
       {fairs.length > 1 && !p.organization_id ? (
         <>
           <SectionTitle>Fair</SectionTitle>
@@ -70,6 +72,14 @@ export default function NewMessage() {
       <Card>
         <Field label="Subject" value={subject} onChangeText={setSubject} maxLength={150} />
         <Field label="Message" value={body} onChangeText={setBody} multiline maxLength={5000} />
+        <Field
+          label="At the fairgrounds now? Where are you? (optional)"
+          value={location}
+          onChangeText={setLocation}
+          maxLength={120}
+          placeholder="e.g. Swine barn, pen 42 · Main gate"
+          hint="Helps staff find you if they need to come to you."
+        />
         {error ? <Notice tone="error">{error}</Notice> : null}
         <Button title="Send" icon="send" onPress={send} loading={busy} />
       </Card>
