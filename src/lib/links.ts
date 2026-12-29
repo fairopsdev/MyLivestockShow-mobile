@@ -17,6 +17,8 @@ export function openFromNotification(data: Record<string, string>) {
       return router.navigate({ pathname: '/live', params: { tab: 'results', fair: data.organization_id || '' } });
     case 'weigh_in':
       return router.navigate('/weigh-in');
+    // Staff chat and office alerts (team_chat, office_conversation) open in the
+    // Fair Central app; here they show in the notification list.
   }
   router.push('/notifications');
 }
