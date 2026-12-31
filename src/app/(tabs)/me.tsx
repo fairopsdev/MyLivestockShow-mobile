@@ -31,7 +31,8 @@ export default function Me() {
       <SectionTitle>Account</SectionTitle>
       <Card style={{ padding: 0 }}>
         <Row icon="people" title="My profile" subtitle="Your details and the exhibitors on your account" onPress={() => router.push('/profile')} />
-        <Row icon="cart" title="Cart" right={count(cart)} onPress={() => router.push('/cart')} />
+        <Row icon="cart" title="Cart" subtitle={cart ? 'Checkout needed' : undefined} right={count(cart)} onPress={() => router.push('/cart')} />
+        <Row icon="archive" title="Archive" subtitle="Finished shows, placings and premiums" onPress={() => router.push('/archive')} />
         <Row icon="chatbubbles" title="Messages" subtitle="Talk to the show office" right={count(unreadMsgs)} onPress={() => router.push('/messages')} />
         <Row icon="create" title="Documents to sign" right={count(toSign)} onPress={() => router.push('/documents')} last />
       </Card>

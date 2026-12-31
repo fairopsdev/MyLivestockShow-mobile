@@ -66,7 +66,7 @@ export default function EntryDetail() {
       </Card>
 
       {e.result ? (
-        <Card style={{ backgroundColor: colors.goldSoft, borderColor: colors.gold }}>
+        <Card accent="gold" style={{ backgroundColor: colors.goldSoft, borderColor: colors.gold }}>
           <Text style={{ fontSize: 13, fontWeight: '800', letterSpacing: 1, color: colors.navy }}>RESULT</Text>
           <Text style={{ fontSize: 26, fontWeight: '800', color: colors.navy }}>{placingText(e.result)}</Text>
           {e.result.premium ? <Muted>Premium {money(e.result.premium)}</Muted> : null}

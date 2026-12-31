@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 import type { ColorValue } from 'react-native';
 
+import { CartButton } from '@/components/CartButton';
 import type { IconName } from '@/components/ui';
 import { useNotifications } from '@/lib/data';
 import { colors } from '@/lib/theme';
@@ -25,6 +26,8 @@ export default function TabsLayout() {
         headerTitleStyle: { fontWeight: '800', color: colors.navy },
         headerShadowVisible: false,
         sceneStyle: { backgroundColor: colors.bg },
+        // The cart, always in reach: gold with a count when checkout is needed.
+        headerRight: () => <CartButton />,
       }}>
       <Tabs.Screen name="index" options={{ title: 'Home', headerTitle: 'MyLivestockShow', tabBarIcon: icon('home'), tabBarBadge: unread ? unread : undefined }} />
       <Tabs.Screen name="entries" options={{ title: 'Entries', tabBarIcon: icon('ribbon') }} />

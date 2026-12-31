@@ -34,15 +34,19 @@ export function Screen({
   );
 }
 
-export function Card({ children, style, onPress }: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void }) {
+// The Fair Central card, as on the website: 12px corners, a light border, a
+// soft shadow and a 4px brand stripe across the top. Blue by default; gold for
+// every other card in a run or to call attention; "none" for a plain card.
+export function Card({ children, style, onPress, accent = 'blue' }: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; accent?: 'blue' | 'gold' | 'none' }) {
+  const stripe = accent === 'none' ? null : { borderTopWidth: 4, borderTopColor: accent === 'gold' ? colors.brandGold : colors.brandBlue };
   if (onPress) {
     return (
-      <Pressable onPress={onPress} style={({ pressed }) => [styles.card, pressed && styles.pressed, style]}>
+      <Pressable onPress={onPress} style={({ pressed }) => [styles.card, stripe, pressed && styles.pressed, style]}>
         {children}
       </Pressable>
     );
   }
-  return <View style={[styles.card, style]}>{children}</View>;
+  return <View style={[styles.card, stripe, style]}>{children}</View>;
 }
 
 export const H1 = ({ children }: { children: ReactNode }) => <Text style={styles.h1}>{children}</Text>;
@@ -215,7 +219,10 @@ export function ChoiceList<T>({
 export const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   footer: { padding: space.lg, paddingTop: space.md, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: colors.line, gap: space.sm },
-  card: { backgroundColor: colors.card, borderRadius: radius.lg, padding: space.lg, gap: space.sm, borderWidth: 1, borderColor: colors.line },
+  card: {
+    backgroundColor: colors.card, borderRadius: radius.md, padding: space.lg, gap: space.sm, borderWidth: 1, borderColor: colors.cardLine,
+    shadowColor: colors.navy, shadowOpacity: 0.08, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 1,
+  },
   pressed: { opacity: 0.75 },
   h1: { fontSize: 26, fontWeight: '800', color: colors.text, letterSpacing: -0.4 },
   h2: { fontSize: 18, fontWeight: '700', color: colors.text },
@@ -224,14 +231,14 @@ export const styles = StyleSheet.create({
   sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: space.sm },
   section: { fontSize: 13, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', color: colors.muted },
   button: {
-    minHeight: 50, borderRadius: radius.md, paddingHorizontal: space.lg, flexDirection: 'row', alignItems: 'center',
+    minHeight: 50, borderRadius: radius.sm, paddingHorizontal: space.lg, flexDirection: 'row', alignItems: 'center',
     justifyContent: 'center', gap: space.sm, borderWidth: 1,
   },
   buttonSmall: { minHeight: 38, paddingHorizontal: space.md },
   buttonText: { fontSize: 16, fontWeight: '700' },
   label: { fontSize: 14, fontWeight: '700', color: colors.text },
   input: {
-    minHeight: 50, borderWidth: 1, borderColor: colors.line, borderRadius: radius.md, paddingHorizontal: space.md,
+    minHeight: 50, borderWidth: 1, borderColor: colors.line, borderRadius: radius.sm, paddingHorizontal: space.md,
     fontSize: 16, color: colors.text, backgroundColor: '#fff',
   },
   errorText: { color: colors.red, fontSize: 14 },

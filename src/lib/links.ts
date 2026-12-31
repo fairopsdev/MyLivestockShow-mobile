@@ -2,6 +2,8 @@ import { router } from 'expo-router';
 
 // Where a notification opens in the app (data.screen comes from Fair Central).
 export function openFromNotification(data: Record<string, string>) {
+  // "Your classes are set" (Class breaks): Home shows them.
+  if (data.kind === 'class_breaks') return router.navigate('/');
   switch (data.screen) {
     case 'entry':
       if (data.entry_id) return router.push({ pathname: '/entry/[id]', params: { id: data.entry_id } });

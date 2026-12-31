@@ -5,9 +5,11 @@ export const colors = {
   navySoft: '#24406E',
   gold: '#C8A24A',
   goldSoft: '#F6EFD9',
-  bg: '#F4F5F8',
+  bg: '#F6F7FA',
   card: '#FFFFFF',
   line: '#E3E6EC',
+  // Card borders, as on the website.
+  cardLine: '#D5DBE4',
   text: '#14284B',
   muted: '#5A6478',
   faint: '#8A93A6',
@@ -19,6 +21,9 @@ export const colors = {
   amberSoft: '#FEF3E2',
   blue: '#1D5FB4',
   blueSoft: '#E6EEF9',
+  // Fair Central brand stripe colours (the website's section cards).
+  brandBlue: '#2F6DB5',
+  brandGold: '#F2B33D',
 };
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };

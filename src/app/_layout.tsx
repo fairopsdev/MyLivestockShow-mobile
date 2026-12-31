@@ -89,6 +89,7 @@ function Gate() {
           <Stack.Screen name="enter/index" options={{ title: 'Enter a show' }} />
           <Stack.Screen name="enter/[showId]" options={{ title: 'New entry' }} />
           <Stack.Screen name="cart" options={{ title: 'Cart' }} />
+          <Stack.Screen name="archive" options={{ title: 'Archive' }} />
           <Stack.Screen name="messages/index" options={{ title: 'Messages' }} />
           <Stack.Screen name="messages/new" options={{ title: 'New message', presentation: 'modal' }} />
           <Stack.Screen name="messages/[id]" options={{ title: 'Conversation' }} />

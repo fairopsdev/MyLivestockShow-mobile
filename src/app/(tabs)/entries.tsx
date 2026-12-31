@@ -1,61 +1,84 @@
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { Text, View } from 'react-native';
+import { useMemo } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { EntryCard } from '@/components/EntryCard';
-import { Button, Card, Empty, Loading, Muted, Notice, Screen, Segmented, SectionTitle } from '@/components/ui';
+import { Button, Card, Empty, Loading, Muted, Notice, Screen } from '@/components/ui';
 import { errorText } from '@/lib/api';
+import { inCart, splitAccount } from '@/lib/archive';
 import { useAccount } from '@/lib/data';
 import { money } from '@/lib/format';
-import { colors } from '@/lib/theme';
+import { colors, radius, space } from '@/lib/theme';
 import type { Entry } from '@/lib/types';
 
-const DONE = ['completed', 'scratched', 'withdrawn', 'refunded', 'disqualified'];
-
+// Entries at every fair, a heading per fair, for shows coming up or under
+// way. A week after a show's last day it moves to Archive. A fair with
+// entries waiting in the cart says "Checkout needed" (each fair is paid on
+// its own). The same as the website's Entries page.
 export default function Entries() {
   const account = useAccount();
-  const [view, setView] = useState<'current' | 'past'>('current');
-  const entries = account.data?.entries || [];
-  const fairName = useMemo(() => Object.fromEntries((account.data?.fairs || []).map((f) => [f.id, f.name])), [account.data]);
-
-  const cart = entries.filter((e) => e.status === 'cart');
-  const list = entries.filter((e) => e.status !== 'cart' && e.status !== 'draft' && (view === 'past' ? DONE.includes(e.status) : !DONE.includes(e.status)));
-  // Group by show.
-  const groups = useMemo(() => {
-    const map = new Map<string, { title: string; fair: string; items: Entry[] }>();
-    for (const e of list) {
-      const g = map.get(e.show_id) || { title: e.show_name || 'Show', fair: fairName[e.organization_id] || '', items: [] };
-      g.items.push(e);
-      map.set(e.show_id, g);
-    }
-    return [...map.values()];
-  }, [list, fairName]);
+  const fairs = useMemo(() => {
+    const data = account.data;
+    if (!data) return [];
+    const { currentEntries } = splitAccount(data);
+    return (data.fairs || [])
+      .map((f) => {
+        const mine = currentEntries.filter((e) => e.organization_id === f.id && e.status !== 'draft');
+        const cart = mine.filter(inCart);
+        const shows = new Map<string, { title: string; items: Entry[] }>();
+        for (const e of mine.filter((x) => !inCart(x))) {
+          const g = shows.get(e.show_id) || { title: e.show_name || 'Show', items: [] };
+          g.items.push(e);
+          shows.set(e.show_id, g);
+        }
+        return { fair: f, cart, shows: [...shows.values()] };
+      })
+      .filter((x) => x.cart.length || x.shows.length)
+      .sort((a, b) => a.fair.name.localeCompare(b.fair.name));
+  }, [account.data]);
 
   return (
     <Screen refreshing={account.isRefetching} onRefresh={() => account.refetch()}>
       <Button title="Enter a show" icon="add" onPress={() => router.push('/enter')} />
-      {cart.length ? (
-        <Card onPress={() => router.push('/cart')} style={{ backgroundColor: colors.amberSoft, borderColor: '#F7D9A8' }}>
-          <Text style={{ fontWeight: '800', color: colors.amber, fontSize: 16 }}>
-            {cart.length} in your cart · {money(cart.reduce((s, e) => s + Number(e.total_fee ?? e.entry_fee ?? 0), 0))}
-          </Text>
-          <Muted>Not sent yet. Tap to check out.</Muted>
-        </Card>
-      ) : null}
-      <Segmented value={view} onChange={setView} options={[{ value: 'current', label: 'Current' }, { value: 'past', label: 'Past' }]} />
+      <Muted>Shows coming up or under way. A week after a show&apos;s last day, it moves to Archive.</Muted>
       {account.isLoading ? <Loading /> : null}
       {account.error ? <Notice tone="error">{errorText(account.error)}</Notice> : null}
-      {!account.isLoading && !groups.length ? (
-        <Empty icon="ribbon-outline" title={view === 'current' ? 'No current entries' : 'No past entries'}
-          body={view === 'current' ? 'Entries you send to a show appear here.' : 'Entries from finished shows appear here.'} />
+      {!account.isLoading && !fairs.length ? (
+        <Empty icon="ribbon-outline" title="No entries coming up" body="Entries you send to a show appear here. Past shows are in Archive."
+          action={<Button title="Open Archive" variant="secondary" icon="archive" onPress={() => router.push('/archive')} />} />
       ) : null}
-      {groups.map((g) => (
-        <View key={g.title + g.fair} style={{ gap: 8 }}>
-          <SectionTitle>{g.title}</SectionTitle>
-          {g.fair ? <Muted style={{ marginTop: -6 }}>{g.fair}</Muted> : null}
-          {g.items.map((e) => <EntryCard key={e.id} entry={e} />)}
+      {fairs.map(({ fair, cart, shows }) => (
+        <View key={fair.id} style={{ gap: space.sm }}>
+          <View style={s.fairRow}>
+            <Text style={s.fair} numberOfLines={2}>{fair.name}</Text>
+            {cart.length ? <Text style={s.tag}>Checkout needed</Text> : null}
+          </View>
+          {cart.length ? (
+            <Card accent="gold" onPress={() => router.push('/cart')} style={{ backgroundColor: '#FDF6E9' }}>
+              <Text style={s.cartTitle}>
+                {cart.length} in your cart · {money(cart.reduce((t, e) => t + Number(e.total_fee ?? e.entry_fee ?? 0), 0))}
+              </Text>
+              <Muted>Not sent yet. Tap to check out. Each fair is paid on its own.</Muted>
+            </Card>
+          ) : null}
+          {shows.map((g, i) => (
+            <View key={g.title + i} style={{ gap: space.sm }}>
+              <Text style={s.show}>{g.title}</Text>
+              {g.items.map((e) => <EntryCard key={e.id} entry={e} />)}
+            </View>
+          ))}
         </View>
       ))}
+      <Text style={s.archive} onPress={() => router.push('/archive')}>Finished shows are in Archive</Text>
     </Screen>
   );
 }
+
+const s = StyleSheet.create({
+  fairRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: space.sm, marginTop: space.sm },
+  fair: { fontSize: 20, fontWeight: '800', color: colors.navy, flexShrink: 1 },
+  tag: { backgroundColor: colors.red, color: '#fff', fontSize: 12, fontWeight: '800', paddingHorizontal: 10, paddingVertical: 3, borderRadius: radius.pill, overflow: 'hidden' },
+  cartTitle: { fontWeight: '800', color: colors.amber, fontSize: 16 },
+  show: { fontSize: 13, fontWeight: '800', color: colors.muted, textTransform: 'uppercase', letterSpacing: 1 },
+  archive: { color: colors.brandBlue, fontWeight: '700', fontSize: 15, textAlign: 'center', paddingVertical: space.md },
+});
