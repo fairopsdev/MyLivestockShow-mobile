@@ -68,7 +68,7 @@ function RingView({ fairs, qs, allMode }: { fairs: Fair[]; qs: RingQ[]; allMode:
     <>
       {failed ? <Notice tone="error">{errorText(failed.error)}</Notice> : null}
       {mine.length ? (
-        <Card style={{ backgroundColor: colors.navy, borderColor: colors.navy }}>
+        <Card accent="gold" style={{ backgroundColor: colors.navy, borderColor: colors.navy }}>
           <Text style={s.mineLabel}>MY CLASSES</Text>
           {mine.slice(0, 6).map((c) => (
             <View key={`${c.ring_id}-${c.class_id}`} style={s.mineRow}>

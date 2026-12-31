@@ -105,7 +105,7 @@ export default function Home() {
       </View>
 
       {push === 'undetermined' ? (
-        <Card style={{ backgroundColor: colors.goldSoft, borderColor: colors.gold }}>
+        <Card accent="gold" style={{ backgroundColor: colors.goldSoft, borderColor: colors.gold }}>
           <Text style={s.cardTitle}>Know when your class is up</Text>
           <Muted>Get a notification when your entry is approved, your weight is official, your class is on deck and results are posted.</Muted>
           <Button title="Turn on notifications" icon="notifications" onPress={async () => setPush(await registerForPush({ ask: true }))} />
@@ -114,7 +114,7 @@ export default function Home() {
 
       {upNext.map((c) => (
         <Card key={`${c.ring_id}-${c.class_id}`} onPress={() => router.navigate({ pathname: '/live', params: { tab: 'ring' } })}
-          style={c.state === 'in_ring' ? s.inRing : s.onDeck}>
+          accent="gold" style={c.state === 'in_ring' ? s.inRing : s.onDeck}>
           <Text style={[s.upLabel, { color: c.state === 'in_ring' ? '#fff' : colors.navy }]}>
             {c.state === 'in_ring' ? 'IN THE RING NOW' : 'ON DECK'} · {c.where}
           </Text>

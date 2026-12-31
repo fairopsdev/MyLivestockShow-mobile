@@ -41,7 +41,7 @@ export default function NotificationsScreen() {
       ) : null}
       {q.data?.notifications.map((n) => (
         <Pressable key={n.id} onPress={() => open(n.id, n.data)}>
-          <Card style={!n.read ? { borderColor: colors.gold, backgroundColor: '#FFFDF6' } : undefined}>
+          <Card accent={n.read ? 'blue' : 'gold'} style={!n.read ? { borderColor: colors.gold, backgroundColor: '#FFFDF6' } : undefined}>
             <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
               {!n.read ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.gold }} /> : null}
               <Text style={{ flex: 1, fontSize: 16, fontWeight: '800', color: colors.navy }}>{n.title}</Text>

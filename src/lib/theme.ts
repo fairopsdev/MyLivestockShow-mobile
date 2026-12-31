@@ -5,9 +5,11 @@ export const colors = {
   navySoft: '#24406E',
   gold: '#C8A24A',
   goldSoft: '#F6EFD9',
-  bg: '#F4F5F8',
+  bg: '#F6F7FA',
   card: '#FFFFFF',
   line: '#E3E6EC',
+  // Card borders, as on the website.
+  cardLine: '#D5DBE4',
   text: '#14284B',
   muted: '#5A6478',
   faint: '#8A93A6',
