@@ -34,15 +34,18 @@ export function Screen({
   );
 }
 
-export function Card({ children, style, onPress }: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void }) {
+// accent: the Fair Central section card, a 4px brand stripe across the top
+// (blue; gold for every other card in a run, or to call attention).
+export function Card({ children, style, onPress, accent }: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; accent?: 'blue' | 'gold' }) {
+  const stripe = accent ? { borderTopWidth: 4, borderTopColor: accent === 'gold' ? colors.brandGold : colors.brandBlue } : null;
   if (onPress) {
     return (
-      <Pressable onPress={onPress} style={({ pressed }) => [styles.card, pressed && styles.pressed, style]}>
+      <Pressable onPress={onPress} style={({ pressed }) => [styles.card, stripe, pressed && styles.pressed, style]}>
         {children}
       </Pressable>
     );
   }
-  return <View style={[styles.card, style]}>{children}</View>;
+  return <View style={[styles.card, stripe, style]}>{children}</View>;
 }
 
 export const H1 = ({ children }: { children: ReactNode }) => <Text style={styles.h1}>{children}</Text>;

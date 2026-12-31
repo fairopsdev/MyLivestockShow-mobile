@@ -19,6 +19,9 @@ export const colors = {
   amberSoft: '#FEF3E2',
   blue: '#1D5FB4',
   blueSoft: '#E6EEF9',
+  // Fair Central brand stripe colours (the website's section cards).
+  brandBlue: '#2F6DB5',
+  brandGold: '#F2B33D',
 };
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };

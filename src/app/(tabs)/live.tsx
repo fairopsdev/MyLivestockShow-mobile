@@ -1,9 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { FairSwitcher } from '@/components/FairSwitcher';
 import { Badge, Card, Empty, Field, Loading, Muted, Notice, Screen, Segmented, SectionTitle } from '@/components/ui';
 import { errorText } from '@/lib/api';
 import { useFair, useFairResults, useFairsData, useRings } from '@/lib/data';
@@ -14,7 +13,7 @@ import type { Fair, Ring } from '@/lib/types';
 
 export default function Live() {
   const params = useLocalSearchParams<{ tab?: string; fair?: string }>();
-  const { fair, fairs, scope, allMode, setFairId } = useCurrentFair();
+  const { fair, scope, allMode } = useCurrentFair();
   const [tab, setTab] = useState<'ring' | 'results'>(params.tab === 'results' ? 'results' : 'ring');
   // Opening this tab from a notification or a Home card picks the view.
   const [lastParam, setLastParam] = useState(params.tab);
@@ -22,10 +21,6 @@ export default function Live() {
     setLastParam(params.tab);
     if (params.tab === 'results' || params.tab === 'ring') setTab(params.tab);
   }
-  // A notification about one fair narrows to it, unless all fairs are already showing.
-  useEffect(() => {
-    if (!allMode && params.fair && fairs.some((f) => f.id === params.fair)) setFairId(params.fair);
-  }, [params.fair, fairs, setFairId, allMode]);
 
   const ids = scope.map((f) => f.id);
   const rings = useRings(ids);
@@ -44,11 +39,10 @@ export default function Live() {
     <Screen
       refreshing={active.some((q) => q.isRefetching)}
       onRefresh={() => active.forEach((q) => q.refetch())}>
-      <FairSwitcher />
       <Segmented value={tab} onChange={setTab} options={[{ value: 'ring', label: 'Ring' }, { value: 'results', label: 'Results' }]} />
       {tab === 'ring'
         ? <RingView fairs={scope} qs={rings} allMode={allMode} />
-        : <ResultsView fairs={scope} mineQs={mine} allMode={allMode} defaultFairId={fair?.id || scope[0].id} />}
+        : <ResultsView fairs={scope} mineQs={mine} allMode={allMode} defaultFairId={(params.fair && scope.some((f) => f.id === params.fair) ? params.fair : fair?.id) || scope[0].id} />}
     </Screen>
   );
 }

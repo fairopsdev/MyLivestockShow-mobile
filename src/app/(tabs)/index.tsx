@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { FairSwitcher } from '@/components/FairSwitcher';
+import { PostedClasses } from '@/components/PostedClasses';
 import { Badge, Button, Card, Empty, Loading, Muted, Row, Screen, SectionTitle, type IconName } from '@/components/ui';
 import { accountName } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -11,7 +11,7 @@ import { useAccount, useConversations, useDocuments, useFairsData, useNotificati
 import { useCurrentFair } from '@/lib/fair';
 import { ago, date, entryTitle, money, placingText } from '@/lib/format';
 import { pushPermission, registerForPush, type PushState } from '@/lib/push';
-import { colors, radius, space } from '@/lib/theme';
+import { colors, space } from '@/lib/theme';
 
 type Todo = { key: string; icon: IconName; color: string; title: string; subtitle: string; go: () => void };
 
@@ -53,7 +53,7 @@ export default function Home() {
   }));
   const cart = entries.filter((e) => e.status === 'cart');
   if (cart.length) todos.push({
-    key: 'cart', icon: 'cart', color: colors.amber, title: `${cart.length} ${cart.length === 1 ? 'entry' : 'entries'} in your cart`,
+    key: 'cart', icon: 'cart', color: colors.amber, title: `Checkout needed: ${cart.length} ${cart.length === 1 ? 'entry' : 'entries'}`,
     subtitle: 'Check out to send them to the show office.', go: () => router.push('/cart'),
   });
   const needWeight = (weigh.data || []).filter((w) => w.can_submit_now && ['not_weighed', 'voided'].includes(w.weight_status));
@@ -96,7 +96,7 @@ export default function Home() {
       <View style={s.hello}>
         <View style={{ flex: 1 }}>
           <Text style={s.helloText}>{first ? `Hi, ${first}` : 'Welcome'}</Text>
-          <FairSwitcher />
+          {scope.length > 1 ? <Muted>Your {scope.length} fairs</Muted> : scope[0] ? <Muted>{scope[0].name}</Muted> : null}
         </View>
         <Pressable onPress={() => router.push('/notifications')} style={s.bell} accessibilityLabel="Notifications">
           <Ionicons name="notifications" size={22} color={colors.navy} />
@@ -125,12 +125,7 @@ export default function Home() {
         </Card>
       ))}
 
-      <View style={s.actions}>
-        <Action icon="add-circle" label="Enter a show" onPress={() => router.push('/enter')} />
-        <Action icon="speedometer" label="Weigh-in" onPress={() => router.navigate('/weigh-in')} />
-        <Action icon="radio" label="Live ring" onPress={() => router.navigate({ pathname: '/live', params: { tab: 'ring' } })} />
-        <Action icon="trophy" label="Results" onPress={() => router.navigate({ pathname: '/live', params: { tab: 'results' } })} />
-      </View>
+      <PostedClasses rows={account.data?.posted_classes || []} fairs={account.data?.fairs || []} />
 
       <SectionTitle>To do</SectionTitle>
       {account.isLoading ? (
@@ -233,15 +228,6 @@ export default function Home() {
   );
 }
 
-function Action({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
-  return (
-    <Pressable onPress={onPress} style={({ pressed }) => [s.action, pressed && { opacity: 0.7 }]}>
-      <Ionicons name={icon} size={24} color={colors.navy} />
-      <Text style={s.actionText}>{label}</Text>
-    </Pressable>
-  );
-}
-
 const s = StyleSheet.create({
   hello: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   helloText: { fontSize: 26, fontWeight: '800', color: colors.navy, letterSpacing: -0.4 },
@@ -253,9 +239,6 @@ const s = StyleSheet.create({
   onDeck: { backgroundColor: colors.goldSoft, borderColor: colors.gold },
   upLabel: { fontSize: 12, fontWeight: '800', letterSpacing: 1 },
   upClass: { fontSize: 22, fontWeight: '800' },
-  actions: { flexDirection: 'row', gap: space.sm },
-  action: { flex: 1, backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, paddingVertical: space.md, alignItems: 'center', gap: 6 },
-  actionText: { fontSize: 12, fontWeight: '700', color: colors.navy, textAlign: 'center' },
   more: { color: colors.navy, fontWeight: '700', fontSize: 14 },
   premRow: { padding: space.md, gap: 2 },
   rowLine: { borderBottomWidth: 0.5, borderBottomColor: colors.line },
