@@ -3,8 +3,11 @@ import { Platform } from 'react-native';
 export const colors = {
   navy: '#14284B',
   navySoft: '#24406E',
-  gold: '#C8A24A',
-  goldSoft: '#F6EFD9',
+  gold: '#F2B33D',
+  goldSoft: '#FDF2D8',
+  goldInk: '#7A5308',
+  purple: '#6B45A8',
+  purpleSoft: '#F1EAFB',
   bg: '#F6F7FA',
   card: '#FFFFFF',
   line: '#E3E6EC',
