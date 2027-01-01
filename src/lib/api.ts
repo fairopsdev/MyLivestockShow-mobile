@@ -1,6 +1,6 @@
 import * as SecureStore from 'expo-secure-store';
 
-import { API_URL, APP_ID, WEB_URL } from './config';
+import { API_URL, APP_ID, EDGE_URL, WEB_URL } from './config';
 
 // A small client for Fair Central. The app talks to the same backend
 // functions as the website, signed in with the same Fair Central account.
@@ -99,6 +99,39 @@ async function requestOnce<T>(path: string, init: { method?: string; body?: unkn
 /** Call a Fair Central backend function. */
 export function call<T = any>(name: string, payload: Record<string, unknown> = {}) {
   return request<T>(`/functions/${name}`, { method: 'POST', body: payload });
+}
+
+type EdgeParams = Record<string, string | number | string[] | null | undefined>;
+
+/**
+ * A public, signed-out question (a fair's page, the ring board…) asked of
+ * Fair Central's edge cache, where everyone asking the same thing in the
+ * same few seconds shares one answer. The answer never depends on who is
+ * signed in, so only use this where the signed-out answer is the right one.
+ * If the cache can't answer, asks Fair Central directly, as before.
+ */
+export async function callCached<T = any>(name: string, action: string, params: EdgeParams = {}): Promise<T> {
+  const given = Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== '');
+  if (EDGE_URL) {
+    const query = given
+      .sort(([a], [b]) => (a < b ? -1 : 1))
+      .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(Array.isArray(v) ? [...v].map(String).sort().join(',') : String(v))}`)
+      .join('&');
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      const res = await fetch(`${EDGE_URL}/v1/${name}/${action}${query ? `?${query}` : ''}`, { headers: { Accept: 'application/json' }, signal: ctrl.signal });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data === 'object' && !(typeof data.error === 'string' && data.error)) return data as T;
+      }
+    } catch {
+      // Fall through to Fair Central.
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return call<T>(name, { action, ...Object.fromEntries(given) });
 }
 
 export type AccountUser = { id: string; email: string; full_name?: string; first_name?: string; last_name?: string; data?: Record<string, any> };
