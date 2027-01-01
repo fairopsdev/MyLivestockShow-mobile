@@ -13,9 +13,8 @@ import { openFromNotification } from '@/lib/links';
 import { FairProvider } from '@/lib/fair';
 import { registerForPush } from '@/lib/push';
 import { colors } from '@/lib/theme';
-import { fonts } from '@/lib/fonts';
 import { useFonts } from 'expo-font';
-import { fontFiles } from '@/lib/fonts';
+import { fontFiles, fonts } from '@/lib/fonts';
 
 SplashScreen.preventAutoHideAsync().catch(() => null);
 
