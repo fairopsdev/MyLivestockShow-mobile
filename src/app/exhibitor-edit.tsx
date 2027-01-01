@@ -1,9 +1,9 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Text } from 'react-native';
 
-import { Button, Card, Field, Loading, Muted, Notice, Screen, SectionTitle } from '@/components/ui';
+import { Button, Card, Field, Loading, Muted, Notice, Screen } from '@/components/ui';
 import { call, errorText } from '@/lib/api';
 import { keys, useProfile } from '@/lib/data';
 import { colors } from '@/lib/theme';
@@ -64,21 +64,16 @@ export default function ExhibitorEdit() {
   const qc = useQueryClient();
   const q = useProfile();
   const who = person ? (q.data?.people || []).find((p: any) => p.person_id === person) : null;
-  const [form, setForm] = useState<Record<string, string> | null>(null);
+  // Only what they've changed; the rest comes from the saved details.
+  const [edits, setEdits] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    if (form || q.isLoading) return;
-    const start: Record<string, string> = {};
-    for (const k of KEYS) start[k] = who?.profile?.[k] ? String(who.profile[k]) : '';
-    start.date_of_birth = toUs(start.date_of_birth);
-    setForm(start);
-  }, [form, q.isLoading, who]);
-
-  if (q.isLoading || !form) return <Loading />;
+  if (q.isLoading) return <Loading />;
   if (person && !who) return <Screen><Notice tone="error">That exhibitor isn&apos;t on your account.</Notice></Screen>;
-  const set = (k: string, v: string) => setForm((f) => ({ ...(f || {}), [k]: v }));
+  const form: Record<string, string> = {};
+  for (const k of KEYS) form[k] = edits[k] ?? (k === 'date_of_birth' ? toUs(who?.profile?.[k]) : who?.profile?.[k] ? String(who.profile[k]) : '');
+  const set = (k: string, v: string) => setEdits((f) => ({ ...f, [k]: v }));
   const name = [who?.profile?.first_name, who?.profile?.last_name].filter(Boolean).join(' ');
 
   const save = async () => {
