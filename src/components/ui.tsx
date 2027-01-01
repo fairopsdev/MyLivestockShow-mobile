@@ -7,6 +7,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors, radius, space } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -224,35 +225,35 @@ export const styles = StyleSheet.create({
     shadowColor: colors.navy, shadowOpacity: 0.08, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 1,
   },
   pressed: { opacity: 0.75 },
-  h1: { fontSize: 26, fontWeight: '800', color: colors.text, letterSpacing: -0.4 },
-  h2: { fontSize: 18, fontWeight: '700', color: colors.text },
+  h1: { fontSize: 26, fontFamily: fonts.heading, color: colors.text, letterSpacing: -0.4 },
+  h2: { fontSize: 18, fontFamily: fonts.bold, color: colors.text },
   body: { fontSize: 16, lineHeight: 22, color: colors.text },
   muted: { fontSize: 14, lineHeight: 20, color: colors.muted },
   sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: space.sm },
-  section: { fontSize: 13, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', color: colors.muted },
+  section: { fontSize: 13, fontFamily: fonts.heading, letterSpacing: 1, textTransform: 'uppercase', color: colors.muted },
   button: {
     minHeight: 50, borderRadius: radius.sm, paddingHorizontal: space.lg, flexDirection: 'row', alignItems: 'center',
     justifyContent: 'center', gap: space.sm, borderWidth: 1,
   },
   buttonSmall: { minHeight: 38, paddingHorizontal: space.md },
-  buttonText: { fontSize: 16, fontWeight: '700' },
-  label: { fontSize: 14, fontWeight: '700', color: colors.text },
+  buttonText: { fontSize: 16, fontFamily: fonts.bold },
+  label: { fontSize: 14, fontFamily: fonts.bold, color: colors.text },
   input: {
     minHeight: 50, borderWidth: 1, borderColor: colors.line, borderRadius: radius.sm, paddingHorizontal: space.md,
     fontSize: 16, color: colors.text, backgroundColor: '#fff',
   },
   errorText: { color: colors.red, fontSize: 14 },
   badge: { borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4, alignSelf: 'flex-start' },
-  badgeText: { fontSize: 12, fontWeight: '700' },
+  badgeText: { fontSize: 12, fontFamily: fonts.bold },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.md, paddingHorizontal: space.lg, minHeight: 56 },
   rowLine: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
   rowIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' },
-  rowTitle: { fontSize: 16, fontWeight: '600', color: colors.text },
+  rowTitle: { fontSize: 16, fontFamily: fonts.bold, color: colors.text },
   empty: { alignItems: 'center', gap: space.sm, paddingVertical: space.xxl, paddingHorizontal: space.lg },
   notice: { flexDirection: 'row', gap: space.sm, padding: space.md, borderRadius: radius.md, alignItems: 'flex-start' },
   loading: { padding: space.xxl, alignItems: 'center', gap: space.sm },
   segment: { flexDirection: 'row', backgroundColor: colors.line, borderRadius: radius.md, padding: 3 },
   segmentItem: { flex: 1, paddingVertical: 8, alignItems: 'center', borderRadius: 10 },
   segmentOn: { backgroundColor: '#fff' },
-  segmentText: { fontSize: 14, fontWeight: '700', color: colors.muted },
+  segmentText: { fontSize: 14, fontFamily: fonts.bold, color: colors.muted },
 });

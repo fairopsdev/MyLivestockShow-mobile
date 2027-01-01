@@ -10,6 +10,7 @@ import { useCurrentFair } from '@/lib/fair';
 import { ago, placingText } from '@/lib/format';
 import { colors, radius, space } from '@/lib/theme';
 import type { Fair, Ring } from '@/lib/types';
+import { fonts } from '@/lib/fonts';
 
 export default function Live() {
   const params = useLocalSearchParams<{ tab?: string; fair?: string }>();
@@ -102,7 +103,7 @@ function RingCard({ ring }: { ring: Ring }) {
   return (
     <Card>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Text style={{ fontSize: 18, fontWeight: '800', color: colors.navy }}>{ring.name}</Text>
+        <Text style={{ fontSize: 18, fontFamily: fonts.heading, color: colors.navy }}>{ring.name}</Text>
         {ring.updated_date ? <Muted>{ago(ring.updated_date)}</Muted> : null}
       </View>
       <View style={s.now}>
@@ -135,7 +136,7 @@ function MineLine({ items }: { items: Ring['queue'][number]['mine'] }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
       <Ionicons name="star" size={12} color={colors.gold} />
-      <Text style={{ color: colors.navy, fontWeight: '700', fontSize: 13 }} numberOfLines={1}>
+      <Text style={{ color: colors.navy, fontFamily: fonts.bold, fontSize: 13 }} numberOfLines={1}>
         You: {items.map((m) => [m.entry_number ? `#${m.entry_number}` : '', m.animal_name || m.exhibitor_name].filter(Boolean).join(' ')).join(', ')}
       </Text>
     </View>
@@ -177,7 +178,7 @@ function MyResults({ fairs, qs, allMode }: { fairs: Fair[]; qs: FairQ[]; allMode
               <View key={e.id} style={[s.result, i < g.placed.length - 1 && s.resultLine]}>
                 <Text style={s.place}>{e.result?.placing ?? '–'}</Text>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontWeight: '700', color: colors.navy }}>{e.class_name || e.show_name || 'Class'}</Text>
+                  <Text style={{ fontFamily: fonts.bold, color: colors.navy }}>{e.class_name || e.show_name || 'Class'}</Text>
                   <Muted>{[e.animal_name || e.exhibitor_name, placingText(e.result)].filter(Boolean).join(' · ')}</Muted>
                 </View>
                 {e.result?.is_champion ? <Ionicons name="trophy" size={18} color={colors.gold} /> : null}
@@ -237,7 +238,7 @@ function EveryoneResults({ fairs, defaultFairId }: { fairs: Fair[]; defaultFairI
                 <View key={r.id} style={[s.result, i < g.rows.length - 1 && s.resultLine, mine && { backgroundColor: colors.goldSoft }]}>
                   <Text style={s.place}>{r.placing ?? '–'}</Text>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontWeight: '700', color: colors.navy }}>{r.exhibitor_name || 'Exhibitor'}{mine ? '  ★' : ''}</Text>
+                    <Text style={{ fontFamily: fonts.bold, color: colors.navy }}>{r.exhibitor_name || 'Exhibitor'}{mine ? '  ★' : ''}</Text>
                     <Muted>{[r.animal_name, r.award && r.award !== placingText(r) ? r.award : ''].filter(Boolean).join(' · ')}</Muted>
                   </View>
                   {r.is_champion ? <Ionicons name="trophy" size={18} color={colors.gold} /> : null}
@@ -252,22 +253,22 @@ function EveryoneResults({ fairs, defaultFairId }: { fairs: Fair[]; defaultFairI
 }
 
 const s = StyleSheet.create({
-  mineLabel: { color: colors.gold, fontSize: 12, fontWeight: '800', letterSpacing: 1 },
+  mineLabel: { color: colors.gold, fontSize: 12, fontFamily: fonts.heading, letterSpacing: 1 },
   mineRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingVertical: 6 },
-  mineClass: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  mineClass: { color: '#fff', fontSize: 16, fontFamily: fonts.heading },
   mineSub: { color: '#C9D4E8', fontSize: 13 },
   now: { backgroundColor: colors.bg, borderRadius: radius.md, padding: space.md, gap: 2 },
-  nowLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.green },
-  nowClass: { fontSize: 18, fontWeight: '800', color: colors.navy },
+  nowLabel: { fontSize: 11, fontFamily: fonts.heading, letterSpacing: 1, color: colors.green },
+  nowClass: { fontSize: 18, fontFamily: fonts.heading, color: colors.navy },
   qRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingVertical: 8, paddingHorizontal: 6, borderRadius: 8 },
   qMine: { backgroundColor: colors.goldSoft },
-  qNum: { width: 36, fontWeight: '800', color: colors.muted, fontSize: 13 },
-  qClass: { fontSize: 15, fontWeight: '600', color: colors.navy },
+  qNum: { width: 36, fontFamily: fonts.heading, color: colors.muted, fontSize: 13 },
+  qClass: { fontSize: 15, fontFamily: fonts.bold, color: colors.navy },
   result: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.md, paddingHorizontal: space.lg },
   resultLine: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   chip: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.line, backgroundColor: '#fff', maxWidth: '100%' },
   chipOn: { backgroundColor: colors.navy, borderColor: colors.navy },
-  chipText: { fontWeight: '700', color: colors.navy, fontSize: 14 },
-  place: { width: 28, fontSize: 18, fontWeight: '800', color: colors.navy, textAlign: 'center' },
+  chipText: { fontFamily: fonts.bold, color: colors.navy, fontSize: 14 },
+  place: { width: 28, fontSize: 18, fontFamily: fonts.heading, color: colors.navy, textAlign: 'center' },
 });

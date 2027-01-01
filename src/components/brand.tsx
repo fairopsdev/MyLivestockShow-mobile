@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { IconName } from '@/components/ui';
 import { colors, radius, space } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 // Small pieces of the Fair Central look shared by the new screens.
 
@@ -74,16 +75,16 @@ export function daysUntil(date?: string | null, today = new Date()) {
 
 const s = StyleSheet.create({
   date: { borderRadius: radius.sm, paddingVertical: 5, alignItems: 'center' },
-  dateMon: { fontSize: 11, fontWeight: '900', letterSpacing: 0.3 },
-  dateDay: { fontSize: 18, fontWeight: '800', color: colors.navy, lineHeight: 20 },
+  dateMon: { fontSize: 11, fontFamily: fonts.black, letterSpacing: 0.3 },
+  dateDay: { fontSize: 18, fontFamily: fonts.heading, color: colors.navy, lineHeight: 20 },
   live: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 9, paddingVertical: 3, borderRadius: radius.pill, alignSelf: 'flex-start' },
   liveDot: { width: 7, height: 7, borderRadius: 4 },
-  liveText: { fontSize: 11, fontWeight: '900', letterSpacing: 0.6 },
+  liveText: { fontSize: 11, fontFamily: fonts.black, letterSpacing: 0.6 },
   pill: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, alignSelf: 'flex-start' },
-  pillText: { fontSize: 12, fontWeight: '900' },
+  pillText: { fontSize: 12, fontFamily: fonts.black },
   quick: { flex: 1, alignItems: 'center', gap: 6, paddingVertical: space.md, paddingHorizontal: 4, borderRadius: radius.md, backgroundColor: '#fff', borderWidth: 1, borderColor: colors.cardLine },
-  quickLabel: { fontSize: 12, fontWeight: '900', color: colors.navy },
+  quickLabel: { fontSize: 12, fontFamily: fonts.black, color: colors.navy },
   count: { alignItems: 'center', paddingVertical: 6, paddingHorizontal: 10, borderRadius: 10 },
-  countNum: { fontSize: 24, fontWeight: '800', lineHeight: 26 },
-  countLabel: { fontSize: 10, fontWeight: '800', marginTop: 2 },
+  countNum: { fontSize: 24, fontFamily: fonts.heading, lineHeight: 26 },
+  countLabel: { fontSize: 10, fontFamily: fonts.heading, marginTop: 2 },
 });

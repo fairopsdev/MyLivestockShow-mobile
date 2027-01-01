@@ -9,6 +9,7 @@ import { keys, useDocuments } from '@/lib/data';
 import { date } from '@/lib/format';
 import { colors } from '@/lib/theme';
 import type { SignDoc } from '@/lib/types';
+import { fonts } from '@/lib/fonts';
 
 export default function Documents() {
   const q = useDocuments();
@@ -53,7 +54,7 @@ function DocCard({ doc: d }: { doc: SignDoc }) {
   return (
     <Card>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
-        <Text style={{ fontSize: 16, fontWeight: '800', color: colors.navy, flex: 1 }}>{d.document_name}</Text>
+        <Text style={{ fontSize: 16, fontFamily: fonts.heading, color: colors.navy, flex: 1 }}>{d.document_name}</Text>
         <Badge label={done ? 'Signed' : 'To sign'} fg={done ? colors.green : colors.amber} bg={done ? colors.greenSoft : colors.amberSoft} />
       </View>
       <Muted>{d.fair_name}{done && d.completed_at ? ` · Signed ${date(d.completed_at)}` : d.sent_at ? ` · Sent ${date(d.sent_at)}` : ''}</Muted>

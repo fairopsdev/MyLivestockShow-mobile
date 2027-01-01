@@ -11,6 +11,7 @@ import { WEB_URL } from '@/lib/config';
 import { keys, useProfile } from '@/lib/data';
 import { date } from '@/lib/format';
 import { colors } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 const FIELDS: [string, string, object?][] = [
   ['first_name', 'First name', { autoComplete: 'given-name' }],
@@ -89,7 +90,7 @@ export default function Profile() {
       {!people.length ? <Muted>No exhibitors yet. One is set up the first time you enter a show.</Muted> : null}
       {people.map((p) => (
         <Card key={p.person_id}>
-          <Text style={{ fontSize: 17, fontWeight: '800', color: colors.navy }}>
+          <Text style={{ fontSize: 17, fontFamily: fonts.heading, color: colors.navy }}>
             {[p.profile?.first_name, p.profile?.last_name].filter(Boolean).join(' ') || 'Exhibitor'}
           </Text>
           <Muted>
@@ -97,7 +98,7 @@ export default function Profile() {
           </Muted>
           <Muted>{p.entry_count} {p.entry_count === 1 ? 'entry' : 'entries'}</Muted>
           {p.fairs.map((f: any) => (
-            <Text key={f.exhibitor_id} style={{ color: colors.navy, fontWeight: '700', paddingTop: 4 }}
+            <Text key={f.exhibitor_id} style={{ color: colors.navy, fontFamily: fonts.bold, paddingTop: 4 }}
               onPress={() => router.push({ pathname: '/club/[id]', params: { id: f.exhibitor_id, org: f.organization_id } })}>
               {f.fair_name}{f.exhibitor_number ? ` (#${f.exhibitor_number})` : ''} · Club ›
             </Text>

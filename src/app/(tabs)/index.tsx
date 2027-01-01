@@ -16,6 +16,7 @@ import { useCurrentFair } from '@/lib/fair';
 import { ago, date, entryTitle, money, placingText } from '@/lib/format';
 import { pushPermission, registerForPush, type PushState } from '@/lib/push';
 import { colors, radius, space } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 type Todo = { key: string; icon: IconName; color: string; title: string; subtitle: string; go: () => void };
 
@@ -282,30 +283,30 @@ export default function Home() {
 
 const s = StyleSheet.create({
   hello: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  helloText: { fontSize: 26, fontWeight: '800', color: colors.navy, letterSpacing: -0.4 },
+  helloText: { fontSize: 26, fontFamily: fonts.heading, color: colors.navy, letterSpacing: -0.4 },
   bell: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.line },
   dot: { position: 'absolute', top: -2, right: -2, minWidth: 20, height: 20, borderRadius: 10, backgroundColor: colors.red, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
-  dotText: { color: '#fff', fontSize: 11, fontWeight: '800' },
-  cardTitle: { fontSize: 17, fontWeight: '800', color: colors.navy },
+  dotText: { color: '#fff', fontSize: 11, fontFamily: fonts.heading },
+  cardTitle: { fontSize: 17, fontFamily: fonts.heading, color: colors.navy },
   inRing: { backgroundColor: colors.navy, borderColor: colors.navy },
   onDeck: { backgroundColor: colors.goldSoft, borderColor: colors.gold },
-  upLabel: { fontSize: 12, fontWeight: '800', letterSpacing: 1 },
-  upClass: { fontSize: 22, fontWeight: '800' },
-  more: { color: colors.navy, fontWeight: '700', fontSize: 14 },
+  upLabel: { fontSize: 12, fontFamily: fonts.heading, letterSpacing: 1 },
+  upClass: { fontSize: 22, fontFamily: fonts.heading },
+  more: { color: colors.navy, fontFamily: fonts.bold, fontSize: 14 },
   premRow: { padding: space.md, gap: 2 },
   rowLine: { borderBottomWidth: 0.5, borderBottomColor: colors.line },
-  premShow: { flex: 1, fontSize: 16, fontWeight: '700', color: colors.navy },
-  premTotal: { fontSize: 16, fontWeight: '800', color: colors.green },
+  premShow: { flex: 1, fontSize: 16, fontFamily: fonts.bold, color: colors.navy },
+  premTotal: { fontSize: 16, fontFamily: fonts.heading, color: colors.green },
   next: { borderRadius: 14, overflow: 'hidden', backgroundColor: colors.navy, shadowColor: colors.navy, shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 4 },
   nextBadge: { alignSelf: 'flex-start', backgroundColor: colors.brandGold, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4, marginBottom: 8 },
-  nextBadgeText: { color: colors.navy, fontSize: 12, fontWeight: '900', letterSpacing: 0.4 },
-  nextFair: { color: '#fff', fontSize: 20, fontWeight: '800' },
+  nextBadgeText: { color: colors.navy, fontSize: 12, fontFamily: fonts.black, letterSpacing: 0.4 },
+  nextFair: { color: '#fff', fontSize: 20, fontFamily: fonts.heading },
   nextSub: { color: '#C9D6EA', fontSize: 14, marginTop: 2 },
   stat: { flex: 1, padding: space.sm, borderRadius: radius.sm, backgroundColor: 'rgba(255,255,255,0.08)' },
-  statNum: { color: '#fff', fontSize: 17, fontWeight: '800' },
+  statNum: { color: '#fff', fontSize: 17, fontFamily: fonts.heading },
   statLabel: { color: '#C9D6EA', fontSize: 12 },
   nextBtn: { flex: 1, height: 46, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center' },
-  nextBtnText: { fontSize: 15, fontWeight: '900' },
+  nextBtnText: { fontSize: 15, fontFamily: fonts.black },
   todo: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.md, paddingHorizontal: 14 },
-  todoTitle: { fontSize: 15, fontWeight: '800', color: colors.navy },
+  todoTitle: { fontSize: 15, fontFamily: fonts.heading, color: colors.navy },
 });

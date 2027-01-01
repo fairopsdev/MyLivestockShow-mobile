@@ -7,6 +7,7 @@ import { call, errorText } from '@/lib/api';
 import { keys, usePrefs } from '@/lib/data';
 import { pushPermission, registerForPush, type PushState } from '@/lib/push';
 import { colors } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 export default function NotificationSettings() {
   const qc = useQueryClient();
@@ -62,7 +63,7 @@ export default function NotificationSettings() {
         <Card style={{ padding: 0 }}>
           {q.data.categories.map((c, i) => (
             <View key={c.key} style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: i < q.data.categories.length - 1 ? 0.5 : 0, borderBottomColor: colors.line }}>
-              <Text style={{ flex: 1, fontSize: 16, fontWeight: '600', color: colors.navy }}>{c.label}</Text>
+              <Text style={{ flex: 1, fontSize: 16, fontFamily: fonts.bold, color: colors.navy }}>{c.label}</Text>
               <Switch value={prefs[c.key] !== false} onValueChange={(v) => toggle(c.key, v)} trackColor={{ true: colors.navy, false: colors.line }} />
             </View>
           ))}

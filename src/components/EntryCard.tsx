@@ -5,6 +5,7 @@ import { Badge, Card, Muted } from '@/components/ui';
 import { entryTitle, entryTone, weightTone } from '@/lib/format';
 import { colors } from '@/lib/theme';
 import type { Entry } from '@/lib/types';
+import { fonts } from '@/lib/fonts';
 
 export function EntryCard({ entry: e }: { entry: Entry }) {
   const tone = entryTone(e.status);
@@ -13,8 +14,8 @@ export function EntryCard({ entry: e }: { entry: Entry }) {
   return (
     <Card onPress={() => router.push({ pathname: '/entry/[id]', params: { id: e.id } })}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
-        <Text style={{ fontSize: 17, fontWeight: '800', color: colors.navy, flex: 1 }} numberOfLines={1}>{entryTitle(e)}</Text>
-        {e.entry_number ? <Text style={{ fontWeight: '800', color: colors.muted }}>#{e.entry_number}</Text> : null}
+        <Text style={{ fontSize: 17, fontFamily: fonts.heading, color: colors.navy, flex: 1 }} numberOfLines={1}>{entryTitle(e)}</Text>
+        {e.entry_number ? <Text style={{ fontFamily: fonts.heading, color: colors.muted }}>#{e.entry_number}</Text> : null}
       </View>
       <Muted numberOfLines={2}>{[e.class_name, e.department_name].filter(Boolean).join(' · ')}{e.exhibitor_name && e.animal_name ? ` · ${e.exhibitor_name}` : ''}</Muted>
       <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap' }}>

@@ -8,6 +8,7 @@ import { errorText } from '@/lib/api';
 import { money } from '@/lib/format';
 import { saleKeys, sendThanks, useMySale, type MyLot, type SaleNightFair } from '@/lib/sale';
 import { colors, radius, space } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 // Premium sale night for an exhibitor: what's selling now, how many lots until
 // mine, and once sold, the buyer, add-ons and a thank-you to send them.
@@ -100,7 +101,7 @@ function SoldLot({ lot }: { lot: MyLot }) {
           {lot.addons.map((a, i) => (
             <View key={i} style={{ flexDirection: 'row' }}><Text style={s.addLabel}>Add-on · {a.name}</Text><Text style={s.addValue}>+{money(a.amount)}</Text></View>
           ))}
-          <View style={[{ flexDirection: 'row', paddingTop: 6, borderTopWidth: 1, borderTopColor: colors.cardLine }]}><Text style={[s.addLabel, { fontWeight: '800' }]}>Your total so far</Text><Text style={s.addValue}>{money(lot.amount + lot.addon_total)}</Text></View>
+          <View style={[{ flexDirection: 'row', paddingTop: 6, borderTopWidth: 1, borderTopColor: colors.cardLine }]}><Text style={[s.addLabel, { fontFamily: fonts.heading }]}>Your total so far</Text><Text style={s.addValue}>{money(lot.amount + lot.addon_total)}</Text></View>
         </View>
       ) : null}
       {done ? <Notice tone="success">{done}</Notice> : null}
@@ -123,24 +124,24 @@ function SoldLot({ lot }: { lot: MyLot }) {
 
 const s = StyleSheet.create({
   live: { borderRadius: 14, overflow: 'hidden', backgroundColor: colors.navy },
-  kicker: { color: colors.gold, fontSize: 12, fontWeight: '900', letterSpacing: 0.6 },
+  kicker: { color: colors.gold, fontSize: 12, fontFamily: fonts.black, letterSpacing: 0.6 },
   sub: { color: '#C9D6EA', fontSize: 13 },
-  now: { color: '#fff', fontSize: 19, fontWeight: '800' },
+  now: { color: '#fff', fontSize: 19, fontFamily: fonts.heading },
   bar: { height: 8, borderRadius: 4, backgroundColor: 'rgba(255,255,255,0.15)', overflow: 'hidden' },
   fill: { height: '100%', backgroundColor: colors.gold },
   mine: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, borderRadius: 10, backgroundColor: colors.gold },
-  mineLabel: { color: colors.navy, fontSize: 11, fontWeight: '900' },
-  mineNum: { color: colors.navy, fontSize: 28, fontWeight: '800', lineHeight: 30 },
-  mineTitle: { color: colors.navy, fontSize: 15, fontWeight: '800' },
+  mineLabel: { color: colors.navy, fontSize: 11, fontFamily: fonts.black },
+  mineNum: { color: colors.navy, fontSize: 28, fontFamily: fonts.heading, lineHeight: 30 },
+  mineTitle: { color: colors.navy, fontSize: 15, fontFamily: fonts.heading },
   mineSub: { color: colors.navy, fontSize: 14 },
   hint: { color: '#E3EAF5', fontSize: 13 },
   soldPill: { backgroundColor: colors.green, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 },
-  soldPillText: { color: '#fff', fontSize: 12, fontWeight: '900', letterSpacing: 0.4 },
-  buyer: { fontSize: 17, fontWeight: '800', color: colors.navy },
-  price: { fontSize: 24, fontWeight: '800', color: colors.navy },
+  soldPillText: { color: '#fff', fontSize: 12, fontFamily: fonts.black, letterSpacing: 0.4 },
+  buyer: { fontSize: 17, fontFamily: fonts.heading, color: colors.navy },
+  price: { fontSize: 24, fontFamily: fonts.heading, color: colors.navy },
   addons: { gap: 6, padding: space.md, borderRadius: radius.sm, backgroundColor: colors.bg },
   addLabel: { flex: 1, fontSize: 14, color: colors.text },
-  addValue: { fontSize: 14, fontWeight: '800', color: colors.text },
-  label: { fontSize: 13, fontWeight: '900', color: colors.navy },
+  addValue: { fontSize: 14, fontFamily: fonts.heading, color: colors.text },
+  label: { fontSize: 13, fontFamily: fonts.black, color: colors.navy },
   input: { minHeight: 100, borderWidth: 1, borderColor: colors.cardLine, borderRadius: radius.sm, padding: space.md, fontSize: 15, color: colors.text, backgroundColor: '#fff', textAlignVertical: 'top' },
 });

@@ -12,6 +12,7 @@ import { entryTitle, money } from '@/lib/format';
 import { computeTax, rateLabel, type TaxSnapshot } from '@/lib/salesTax';
 import { colors } from '@/lib/theme';
 import type { Entry } from '@/lib/types';
+import { fonts } from '@/lib/fonts';
 
 // Entries waiting to be sent, one show per checkout (as on the website).
 export default function Cart() {
@@ -128,10 +129,10 @@ function ShowCart({ items }: { items: Entry[] }) {
         {items.map((e) => (
           <View key={e.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderBottomWidth: 0.5, borderBottomColor: colors.line }}>
             <View style={{ flex: 1 }}>
-              <Text style={{ fontWeight: '700', color: colors.navy, fontSize: 16 }}>{entryTitle(e)}</Text>
+              <Text style={{ fontFamily: fonts.bold, color: colors.navy, fontSize: 16 }}>{entryTitle(e)}</Text>
               <Muted>{[e.class_name, e.exhibitor_name].filter(Boolean).join(' · ')}{e.late_fee ? ' · late fee' : ''}</Muted>
             </View>
-            <Text style={{ fontWeight: '700', color: colors.navy }}>{money(e.total_fee ?? e.entry_fee)}</Text>
+            <Text style={{ fontFamily: fonts.bold, color: colors.navy }}>{money(e.total_fee ?? e.entry_fee)}</Text>
             <Pressable onPress={() => remove(e)} hitSlop={10} accessibilityLabel="Remove from cart">
               <Ionicons name="close-circle" size={22} color={colors.faint} />
             </Pressable>
@@ -140,15 +141,15 @@ function ShowCart({ items }: { items: Entry[] }) {
         {ticketsTotal > 0 ? <Sum k="Exhibitor tickets" v={money(ticketsTotal)} /> : null}
         {taxRows.map((t, i) => <Sum key={i} k={t.included ? `Includes ${rateLabel(t)}` : rateLabel(t)} v={money(t.amount)} />)}
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', padding: 14 }}>
-          <Text style={{ fontWeight: '800', fontSize: 17, color: colors.navy }}>Total</Text>
-          <Text style={{ fontWeight: '800', fontSize: 17, color: colors.navy }}>{money(grand)}</Text>
+          <Text style={{ fontFamily: fonts.heading, fontSize: 17, color: colors.navy }}>Total</Text>
+          <Text style={{ fontFamily: fonts.heading, fontSize: 17, color: colors.navy }}>{money(grand)}</Text>
         </View>
       </Card>
       {exTickets.data?.length ? (
         <Card>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             <Ionicons name="ticket-outline" size={20} color={colors.navy} />
-            <Text style={{ fontWeight: '800', color: colors.navy, fontSize: 16 }}>Exhibitor tickets</Text>
+            <Text style={{ fontFamily: fonts.heading, color: colors.navy, fontSize: 16 }}>Exhibitor tickets</Text>
           </View>
           <Muted>Passes the fair sells to exhibitors. Add them here and pay with your entries.</Muted>
           {exTickets.data.map((t) => {
@@ -156,13 +157,13 @@ function ShowCart({ items }: { items: Entry[] }) {
             return (
               <View key={t.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6 }}>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontWeight: '700', color: colors.navy }}>{t.name}</Text>
+                  <Text style={{ fontFamily: fonts.bold, color: colors.navy }}>{t.name}</Text>
                   <Muted>{[t.price > 0 ? money(t.price) : 'Free', t.event_name, t.description].filter(Boolean).join(' · ')}</Muted>
                 </View>
                 <Pressable onPress={() => setQty(t, n - 1)} disabled={!n} hitSlop={8} accessibilityLabel={`One fewer ${t.name}`} style={{ opacity: n ? 1 : 0.35 }}>
                   <Ionicons name="remove-circle-outline" size={28} color={colors.navy} />
                 </Pressable>
-                <Text style={{ minWidth: 22, textAlign: 'center', fontWeight: '800', color: colors.navy }}>{n}</Text>
+                <Text style={{ minWidth: 22, textAlign: 'center', fontFamily: fonts.heading, color: colors.navy }}>{n}</Text>
                 <Pressable onPress={() => setQty(t, n + 1)} hitSlop={8} accessibilityLabel={`One more ${t.name}`}>
                   <Ionicons name="add-circle-outline" size={28} color={colors.navy} />
                 </Pressable>
@@ -177,11 +178,11 @@ function ShowCart({ items }: { items: Entry[] }) {
       ) : null}
       {policy ? (
         <Card>
-          <Text style={{ fontWeight: '800', color: colors.navy }}>Entry rules and refund policy</Text>
+          <Text style={{ fontFamily: fonts.heading, color: colors.navy }}>Entry rules and refund policy</Text>
           <Muted>{policy}</Muted>
           <Pressable onPress={() => setAgree(!agree)} style={{ flexDirection: 'row', gap: 10, alignItems: 'center', paddingVertical: 6 }}>
             <Ionicons name={agree ? 'checkbox' : 'square-outline'} size={24} color={colors.navy} />
-            <Text style={{ flex: 1, color: colors.navy, fontWeight: '600' }}>I agree to the show&apos;s entry rules and refund policy</Text>
+            <Text style={{ flex: 1, color: colors.navy, fontFamily: fonts.bold }}>I agree to the show&apos;s entry rules and refund policy</Text>
           </Pressable>
         </Card>
       ) : null}

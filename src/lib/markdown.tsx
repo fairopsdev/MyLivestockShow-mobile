@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { Text, View, type TextStyle } from 'react-native';
+import { fonts } from '@/lib/fonts';
 
 // A small renderer for the assistant's answers: paragraphs, bulleted and
 // numbered lists, **bold**, `code` and [links](...). Links call onLink.
@@ -11,12 +12,12 @@ const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g;
 function inline(text: string, p: Props, key: string): ReactNode[] {
   return text.split(INLINE).filter(Boolean).map((part, i) => {
     const k = `${key}-${i}`;
-    if (part.startsWith('**') && part.endsWith('**')) return <Text key={k} style={{ fontWeight: '800' }}>{part.slice(2, -2)}</Text>;
+    if (part.startsWith('**') && part.endsWith('**')) return <Text key={k} style={{ fontFamily: fonts.heading }}>{part.slice(2, -2)}</Text>;
     if (part.startsWith('`') && part.endsWith('`')) return <Text key={k} style={{ fontFamily: 'Courier' }}>{part.slice(1, -1)}</Text>;
     const m = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
     if (m) {
       return (
-        <Text key={k} style={{ color: p.linkColor, fontWeight: '700', textDecorationLine: 'underline' }} onPress={() => p.onLink(m[2])} accessibilityRole="link">
+        <Text key={k} style={{ color: p.linkColor, fontFamily: fonts.bold, textDecorationLine: 'underline' }} onPress={() => p.onLink(m[2])} accessibilityRole="link">
           {m[1]}
         </Text>
       );
@@ -53,7 +54,7 @@ export function Markdown(p: Props) {
     } else if (head) {
       flush();
       const k = `h${blocks.length}`;
-      blocks.push(<Text key={k} style={[p.style, { fontWeight: '800' }]}>{inline(head[1], p, k)}</Text>);
+      blocks.push(<Text key={k} style={[p.style, { fontFamily: fonts.heading }]}>{inline(head[1], p, k)}</Text>);
     } else {
       para.push(line);
     }

@@ -13,6 +13,9 @@ import { openFromNotification } from '@/lib/links';
 import { FairProvider } from '@/lib/fair';
 import { registerForPush } from '@/lib/push';
 import { colors } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
+import { useFonts } from 'expo-font';
+import { fontFiles } from '@/lib/fonts';
 
 SplashScreen.preventAutoHideAsync().catch(() => null);
 
@@ -46,6 +49,9 @@ export default function RootLayout() {
 const AUTH_SCREENS = ['sign-in', 'sign-up', 'forgot', 'auth'];
 
 function Gate() {
+  // Brand fonts load from the app bundle before the splash screen hides.
+  const [fontsLoaded, fontError] = useFonts(fontFiles);
+  const fontsReady = fontsLoaded || !!fontError;
   const { status } = useAuth();
   const signedIn = status === 'signedIn';
   const segments = useSegments();
@@ -54,8 +60,8 @@ function Gate() {
   const navReady = !!useRootNavigationState()?.key;
 
   useEffect(() => {
-    if (status !== 'loading') SplashScreen.hideAsync().catch(() => null);
-  }, [status]);
+    if (status !== 'loading' && fontsReady) SplashScreen.hideAsync().catch(() => null);
+  }, [status, fontsReady]);
 
   // Signed out anywhere but the sign-in screens: always open Sign in.
   // (Left to itself the router falls back to the first screen it is allowed
@@ -64,7 +70,7 @@ function Gate() {
     if (navReady && status === 'signedOut' && !onAuthScreen) router.replace('/sign-in');
   }, [navReady, status, onAuthScreen]);
 
-  if (status === 'loading') return null;
+  if (status === 'loading' || !fontsReady) return null;
 
   return (
     <FairProvider enabled={signedIn}>
@@ -72,7 +78,7 @@ function Gate() {
       <Stack
         screenOptions={{
           headerTintColor: colors.navy,
-          headerTitleStyle: { fontWeight: '700', color: colors.navy },
+          headerTitleStyle: { fontFamily: fonts.bold, color: colors.navy },
           headerStyle: { backgroundColor: '#fff' },
           headerShadowVisible: false,
           contentStyle: { backgroundColor: colors.bg },

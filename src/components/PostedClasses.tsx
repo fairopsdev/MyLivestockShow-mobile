@@ -6,6 +6,7 @@ import { localToday } from '@/lib/archive';
 import { WEB_URL } from '@/lib/config';
 import { colors, radius, space } from '@/lib/theme';
 import type { Fair, PostedClass } from '@/lib/types';
+import { fonts } from '@/lib/fonts';
 
 // "Your classes are posted": once a fair publishes its class lists (Class
 // breaks), each of the family's entries with its class number, weight range
@@ -47,10 +48,10 @@ export function PostedClasses({ rows, fairs }: { rows: PostedClass[]; fairs: Fai
 }
 
 const s = StyleSheet.create({
-  fresh: { alignSelf: 'flex-start', backgroundColor: colors.amberSoft, color: colors.amber, fontSize: 12, fontWeight: '800', paddingHorizontal: 10, paddingVertical: 2, borderRadius: radius.pill, overflow: 'hidden' },
-  title: { fontSize: 18, fontWeight: '800', color: colors.navy },
+  fresh: { alignSelf: 'flex-start', backgroundColor: colors.amberSoft, color: colors.amber, fontSize: 12, fontFamily: fonts.heading, paddingHorizontal: 10, paddingVertical: 2, borderRadius: radius.pill, overflow: 'hidden' },
+  title: { fontSize: 18, fontFamily: fonts.heading, color: colors.navy },
   tile: { borderWidth: 1, borderColor: colors.line, borderLeftWidth: 4, borderRadius: radius.sm, paddingHorizontal: space.md, paddingVertical: space.sm },
-  cls: { fontSize: 20, fontWeight: '800', color: colors.navy },
-  who: { fontSize: 14, fontWeight: '700', color: colors.text },
-  link: { color: colors.brandBlue, fontWeight: '800', fontSize: 15, paddingVertical: 4 },
+  cls: { fontSize: 20, fontFamily: fonts.heading, color: colors.navy },
+  who: { fontSize: 14, fontFamily: fonts.bold, color: colors.text },
+  link: { color: colors.brandBlue, fontFamily: fonts.heading, fontSize: 15, paddingVertical: 4 },
 });

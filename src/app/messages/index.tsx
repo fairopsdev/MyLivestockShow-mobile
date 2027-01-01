@@ -7,6 +7,7 @@ import { useConversations } from '@/lib/data';
 import { useCurrentFair } from '@/lib/fair';
 import { ago } from '@/lib/format';
 import { colors } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 export default function Messages() {
   const q = useConversations();
@@ -28,7 +29,7 @@ export default function Messages() {
           style={c.unread ? { borderColor: colors.gold, backgroundColor: '#FFFDF6' } : undefined}>
           <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
             {c.unread ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.gold }} /> : null}
-            <Text style={{ flex: 1, fontSize: 16, fontWeight: '800', color: colors.navy }} numberOfLines={1}>{c.subject}</Text>
+            <Text style={{ flex: 1, fontSize: 16, fontFamily: fonts.heading, color: colors.navy }} numberOfLines={1}>{c.subject}</Text>
             <Muted>{ago(c.last_activity_at)}</Muted>
           </View>
           <Muted numberOfLines={2}>{c.last_message_preview}</Muted>
