@@ -102,6 +102,7 @@ function Gate() {
           <Stack.Screen name="notifications" options={{ title: 'Notifications' }} />
           <Stack.Screen name="settings/notifications" options={{ title: 'Notification settings' }} />
           <Stack.Screen name="profile" options={{ title: 'My profile' }} />
+          <Stack.Screen name="exhibitor-edit" options={{ title: 'Exhibitor' }} />
           <Stack.Screen name="delete-account" options={{ title: 'Delete account' }} />
           <Stack.Screen name="club/[id]" options={{ title: 'Club' }} />
           <Stack.Screen name="help" options={{ title: 'Help' }} />
