@@ -1,13 +1,11 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Text } from 'react-native';
 
 import { Button, Card, Field, Loading, Muted, Notice, Screen, SectionTitle } from '@/components/ui';
 import { call, errorText } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
-import { WEB_URL } from '@/lib/config';
 import { keys, useProfile } from '@/lib/data';
 import { date } from '@/lib/format';
 import { colors } from '@/lib/theme';
@@ -87,7 +85,7 @@ export default function Profile() {
       </Card>
 
       <SectionTitle>Exhibitors on this account</SectionTitle>
-      {!people.length ? <Muted>No exhibitors yet. One is set up the first time you enter a show.</Muted> : null}
+      {!people.length ? <Muted>No exhibitors yet. Add one here, or one is set up the first time you enter a show.</Muted> : null}
       {people.map((p) => (
         <Card key={p.person_id}>
           <Text style={{ fontSize: 17, fontFamily: fonts.heading, color: colors.navy }}>
@@ -97,6 +95,10 @@ export default function Profile() {
             {[p.profile?.date_of_birth ? `Born ${date(p.profile.date_of_birth)}` : '', p.profile?.club, p.profile?.county].filter(Boolean).join(' · ')}
           </Muted>
           <Muted>{p.entry_count} {p.entry_count === 1 ? 'entry' : 'entries'}</Muted>
+          <Text style={{ color: colors.brandBlue, fontFamily: fonts.bold, paddingTop: 4 }} accessibilityRole="button"
+            onPress={() => router.push({ pathname: '/exhibitor-edit', params: { person: p.person_id } })}>
+            Edit details ›
+          </Text>
           {p.fairs.map((f: any) => (
             <Text key={f.exhibitor_id} style={{ color: colors.navy, fontFamily: fonts.bold, paddingTop: 4 }}
               onPress={() => router.push({ pathname: '/club/[id]', params: { id: f.exhibitor_id, org: f.organization_id } })}>
@@ -106,6 +108,8 @@ export default function Profile() {
         </Card>
       ))}
 
+      <Button title="Add an exhibitor" icon="person-add" variant="secondary" onPress={() => router.push('/exhibitor-edit')} />
+
       <SectionTitle>Have a code from a club leader?</SectionTitle>
       <Card>
         <Muted>If a leader added your child, enter the 8-character code from their email to see and manage their entries here.</Muted>
@@ -113,7 +117,6 @@ export default function Profile() {
         {claimMsg ? <Notice tone={claimMsg.tone}>{claimMsg.text}</Notice> : null}
         <Button title="Add student" icon="person-add" onPress={claim} loading={claiming} disabled={code.replace(/[^A-Za-z0-9]/g, '').length < 8} />
       </Card>
-      <Button title="Edit exhibitors on the web" variant="secondary" icon="open-outline" onPress={() => WebBrowser.openBrowserAsync(`${WEB_URL}/my/profile`)} />
       <Muted>Changes to an exhibitor update their entries and passes at every fair.</Muted>
     </Screen>
   );
