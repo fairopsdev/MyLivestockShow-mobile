@@ -94,15 +94,29 @@ export const useFairsData = (ids: string[]) =>
   useQueries({
     queries: ids.map((id) => ({
       queryKey: keys.fair(id),
+      // A fair's data changes slowly: reload it at most every 5 minutes (pull
+      // down to refresh sooner).
+      staleTime: 5 * 60_000,
       queryFn: () => call<FairData>('exhibitorPortal', { action: 'fair', organization_id: id }),
     })),
   });
 
-export const useRings = (ids: string[]) =>
+// Something is in or waiting for a ring: worth checking every 20 seconds.
+const ringsBusy = (d?: RingData) => !!d?.rings?.some((r) => r.current_class_id || r.queue?.length);
+
+/**
+ * The rings at several fairs. Each fair is one request with several database
+ * reads, and Fair Central allows each person a set number of reads a minute,
+ * so: only fairs with something current (`current`), only while the screen is
+ * in view (`active`), every 20 seconds while a ring is running and every
+ * 5 minutes otherwise.
+ */
+export const useRings = (ids: string[], { active = true, current }: { active?: boolean; current?: Set<string> } = {}) =>
   useQueries({
     queries: ids.map((id) => ({
       queryKey: keys.ring(id),
-      refetchInterval: 20_000,
+      enabled: active && (!current || current.has(id)),
+      refetchInterval: (q: { state: { data?: RingData } }) => (ringsBusy(q.state.data) ? 20_000 : 5 * 60_000),
       queryFn: () => call<RingData>('mobileApp', { action: 'myRing', organization_id: id }),
     })),
   });

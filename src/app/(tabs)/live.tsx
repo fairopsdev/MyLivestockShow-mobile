@@ -11,10 +11,11 @@ import { ago, placingText } from '@/lib/format';
 import { colors, radius, space } from '@/lib/theme';
 import type { Fair, Ring } from '@/lib/types';
 import { fonts } from '@/lib/fonts';
+import { useScreenFocused } from '@/lib/useScreenFocused';
 
 export default function Live() {
   const params = useLocalSearchParams<{ tab?: string; fair?: string }>();
-  const { fair, scope, allMode } = useCurrentFair();
+  const { fair, scope, allMode, showDays } = useCurrentFair();
   const [tab, setTab] = useState<'ring' | 'results'>(params.tab === 'results' ? 'results' : 'ring');
   // Opening this tab from a notification or a Home card picks the view.
   const [lastParam, setLastParam] = useState(params.tab);
@@ -24,7 +25,8 @@ export default function Live() {
   }
 
   const ids = scope.map((f) => f.id);
-  const rings = useRings(ids);
+  const focused = useScreenFocused();
+  const rings = useRings(ids, { active: focused, current: showDays });
   const mine = useFairsData(tab === 'results' ? ids : []);
 
   if (!scope.length) {
