@@ -17,16 +17,18 @@ import { ago, date, entryTitle, money, placingText } from '@/lib/format';
 import { pushPermission, registerForPush, type PushState } from '@/lib/push';
 import { colors, radius, space } from '@/lib/theme';
 import { fonts } from '@/lib/fonts';
+import { useScreenFocused } from '@/lib/useScreenFocused';
 
 type Todo = { key: string; icon: IconName; color: string; title: string; subtitle: string; go: () => void };
 
 export default function Home() {
   const { user } = useAuth();
-  const { scope, allMode } = useCurrentFair();
+  const { scope, allMode, showDays } = useCurrentFair();
   const ids = scope.map((f) => f.id);
   const account = useAccount();
   const fairData = useFairsData(ids);
-  const rings = useRings(ids);
+  const focused = useScreenFocused();
+  const rings = useRings(ids, { active: focused, current: showDays });
   const weigh = useWeighIn();
   const docs = useDocuments();
   const convs = useConversations();
