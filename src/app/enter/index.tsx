@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 
 import { Card, Empty, Field, Loading, Muted, Notice, Row, Screen, SectionTitle } from '@/components/ui';
-import { call, errorText } from '@/lib/api';
+import { call, callCached, errorText } from '@/lib/api';
 import { keys, useFair } from '@/lib/data';
 import { useCurrentFair } from '@/lib/fair';
 import { date } from '@/lib/format';
@@ -32,7 +32,7 @@ export default function EnterShow() {
   const search = useQuery({
     queryKey: ['fair-search', term],
     enabled: term.length >= 2,
-    queryFn: async () => (await call<{ fairs: (Fair & { open_count: number })[] }>('publicDirectory', { action: 'search', q: term })).fairs || [],
+    queryFn: async () => (await callCached<{ fairs: (Fair & { open_count: number })[] }>('publicDirectory', 'search', { q: term })).fairs || [],
   });
 
   const myShows = mine.flatMap((m) => (m.data?.shows || []).map((s) => ({ show: s, fair: m.data!.fair })));
