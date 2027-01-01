@@ -704,7 +704,7 @@ export default function NewEntry() {
                   <View key={d.id} style={[box, on && boxOn]}>
                     <Tick kind="check" on={on} label={d.name} right={on && p?.ok ? money(p.fee + p.late) : undefined}
                       onPress={() => setExPicks((m) => {
-                        const x = { ...m, [d.id]: !on };
+                        const x: Record<string, boolean> = { ...m, [d.id]: !on };
                         if (on) exCompanions.filter((c) => c.runs_with_division_id === d.id).forEach((c) => { x[c.id] = false; });
                         return x;
                       })} />
