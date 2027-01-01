@@ -105,18 +105,38 @@ export const useFairsData = (ids: string[]) =>
 const ringsBusy = (d?: RingData) => !!d?.rings?.some((r) => r.current_class_id || r.queue?.length);
 
 /**
- * The rings at several fairs. Each fair is one request with several database
- * reads, and Fair Central allows each person a set number of reads a minute,
- * so: only fairs with something current (`current`), only while the screen is
- * in view (`active`), every 20 seconds while a ring is running and every
- * 5 minutes otherwise.
+ * The rings at several fairs, in one request for all of them (mobileApp
+ * myRings). Fair Central allows each person a set number of database reads a
+ * minute, so: only fairs with something current (`current`), only while the
+ * screen is in view (`active`), every 20 seconds while a ring is running and
+ * every 5 minutes otherwise. Returns one entry per id, in order, shaped like a
+ * query (data, isLoading, isRefetching, error, refetch).
  */
-export const useRings = (ids: string[], { active = true, current }: { active?: boolean; current?: Set<string> } = {}) =>
-  useQueries({
-    queries: ids.map((id) => ({
-      queryKey: keys.ring(id),
-      enabled: active && (!current || current.has(id)),
-      refetchInterval: (q: { state: { data?: RingData } }) => (ringsBusy(q.state.data) ? 20_000 : 5 * 60_000),
-      queryFn: () => call<RingData>('mobileApp', { action: 'myRing', organization_id: id }),
-    })),
+export const useRings = (ids: string[], { active = true, current }: { active?: boolean; current?: Set<string> } = {}) => {
+  const want = ids.filter((id) => !current || current.has(id));
+  const q = useQuery({
+    queryKey: ['rings', ...[...want].sort()],
+    enabled: active && want.length > 0,
+    refetchInterval: (query) => ((query.state.data as Record<string, RingData> | undefined) && Object.values(query.state.data as Record<string, RingData>).some(ringsBusy) ? 20_000 : 5 * 60_000),
+    queryFn: async () => {
+      let list: RingData[];
+      try {
+        list = (await call<{ fairs: RingData[] }>('mobileApp', { action: 'myRings', organization_ids: want })).fairs || [];
+      } catch (e) {
+        // Before Fair Central had myRings: one request per fair.
+        if (!/unknown action/i.test(String((e as Error)?.message || ''))) throw e;
+        list = await Promise.all(want.map((id) => call<RingData>('mobileApp', { action: 'myRing', organization_id: id })));
+      }
+      const byId: Record<string, RingData> = {};
+      for (const r of list) if (r?.fair?.id) byId[r.fair.id] = r;
+      return byId;
+    },
   });
+  return ids.map((id) => ({
+    data: q.data?.[id],
+    isLoading: q.isLoading && want.includes(id),
+    isRefetching: q.isRefetching,
+    error: want.includes(id) ? q.error : null,
+    refetch: q.refetch,
+  }));
+};

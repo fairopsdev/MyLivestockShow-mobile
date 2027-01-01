@@ -37,7 +37,31 @@ function messageFrom(data: any, status: number) {
   return (typeof e === 'string' && e) || e?.message || data?.message || data?.detail || `Something went wrong (${status}).`;
 }
 
-async function request<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+// Fair Central (Base44) allows each person a set number of database reads a
+// minute. When a busy moment goes over, a request comes back "Rate limit
+// exceeded … Retry after 44s". Instead of showing that, wait the time it gives
+// (at most 30 seconds, twice) and ask again: the screen keeps what it already
+// shows and just updates a little later.
+const RATE_LIMIT = /rate limit exceeded/i;
+function rateLimitWait(e: unknown) {
+  if (!(e instanceof ApiError) || (e.status !== 429 && !RATE_LIMIT.test(e.message))) return 0;
+  const said = Number((e.message.match(/retry after (\d+)\s*s/i) || [])[1]);
+  return Math.min(30, said > 0 ? said : 5) * 1000 + Math.floor(Math.random() * 1500);
+}
+
+async function request<T>(path: string, init: Parameters<typeof requestOnce>[1] = {}): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await requestOnce<T>(path, init);
+    } catch (e) {
+      const wait = attempt < 2 ? rateLimitWait(e) : 0;
+      if (!wait) throw e;
+      await new Promise((r) => setTimeout(r, wait));
+    }
+  }
+}
+
+async function requestOnce<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
   const hadToken = !!token;
   let res: Response;
   try {
