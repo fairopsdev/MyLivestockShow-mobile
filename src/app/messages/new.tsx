@@ -8,6 +8,7 @@ import { call, errorText } from '@/lib/api';
 import { keys } from '@/lib/data';
 import { useCurrentFair } from '@/lib/fair';
 import { colors, radius } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 const TOPICS = [
   { value: 'entries', label: 'Entries' },
@@ -65,7 +66,7 @@ export default function NewMessage() {
         {TOPICS.map((t) => (
           <Pressable key={t.value} onPress={() => setTopic(t.value)}
             style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: radius.pill, borderWidth: 1, borderColor: topic === t.value ? colors.navy : colors.line, backgroundColor: topic === t.value ? colors.navy : '#fff' }}>
-            <Text style={{ color: topic === t.value ? '#fff' : colors.navy, fontWeight: '700' }}>{t.label}</Text>
+            <Text style={{ color: topic === t.value ? '#fff' : colors.navy, fontFamily: fonts.bold }}>{t.label}</Text>
           </Pressable>
         ))}
       </View>

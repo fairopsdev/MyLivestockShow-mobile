@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { WEB_URL } from '@/lib/config';
 import { useAccount, useConversations, useDocuments, useNotifications } from '@/lib/data';
 import { colors } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 export default function Me() {
   const { user, signOut } = useAuth();
@@ -24,7 +25,7 @@ export default function Me() {
   return (
     <Screen>
       <Card>
-        <Text style={{ fontSize: 22, fontWeight: '800', color: colors.navy }}>{accountName(user).full || 'Your account'}</Text>
+        <Text style={{ fontSize: 22, fontFamily: fonts.heading, color: colors.navy }}>{accountName(user).full || 'Your account'}</Text>
         <Muted>{user?.email}</Muted>
       </Card>
 

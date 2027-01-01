@@ -7,6 +7,7 @@ import { Button, Field, Muted, Notice } from '@/components/ui';
 import { errorText } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { colors, space } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 export default function SignIn() {
   const { signIn, signInWithBrowser } = useAuth();
@@ -78,14 +79,14 @@ export default function SignIn() {
 }
 
 const s = StyleSheet.create({
-  or: { color: colors.muted, textAlign: 'center', fontSize: 14, fontWeight: '600' },
+  or: { color: colors.muted, textAlign: 'center', fontSize: 14, fontFamily: fonts.bold },
   wrap: { flexGrow: 1, justifyContent: 'center', padding: space.xl, gap: space.xl },
   brand: { alignItems: 'center', gap: space.sm },
   logo: { width: 84, height: 84, borderRadius: 20 },
-  title: { color: '#fff', fontSize: 30, fontWeight: '800', letterSpacing: -0.5 },
+  title: { color: '#fff', fontSize: 30, fontFamily: fonts.heading, letterSpacing: -0.5 },
   tag: { color: '#D5DEEE', fontSize: 16, textAlign: 'center', lineHeight: 22 },
   card: { backgroundColor: '#fff', borderRadius: 20, padding: space.xl, gap: space.lg },
-  link: { color: colors.navy, fontWeight: '700', textAlign: 'center', fontSize: 15 },
+  link: { color: colors.navy, fontFamily: fonts.bold, textAlign: 'center', fontSize: 15 },
   muted: { color: '#D5DEEE', fontSize: 15 },
-  cta: { color: colors.gold, fontSize: 17, fontWeight: '800' },
+  cta: { color: colors.gold, fontSize: 17, fontFamily: fonts.heading },
 });

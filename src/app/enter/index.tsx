@@ -10,6 +10,7 @@ import { useCurrentFair } from '@/lib/fair';
 import { date } from '@/lib/format';
 import { colors } from '@/lib/theme';
 import type { Fair, FairData, Show } from '@/lib/types';
+import { fonts } from '@/lib/fonts';
 
 export default function EnterShow() {
   const { fairs } = useCurrentFair();
@@ -72,7 +73,7 @@ function PickedFair({ fair }: { fair: Fair }) {
   const shows = q.data?.shows || [];
   return (
     <View style={{ gap: 8 }}>
-      <Text style={{ fontSize: 17, fontWeight: '800', color: colors.navy }}>{fair.name}</Text>
+      <Text style={{ fontSize: 17, fontFamily: fonts.heading, color: colors.navy }}>{fair.name}</Text>
       {shows.length ? shows.map((s) => <ShowCard key={s.id} show={s} fairName={fair.name} />) : (
         <Empty icon="calendar-outline" title="Not taking entries" body={`${fair.name} has no shows open for entry right now.`} />
       )}
@@ -83,9 +84,9 @@ function PickedFair({ fair }: { fair: Fair }) {
 function ShowCard({ show, fairName }: { show: Show; fairName: string }) {
   return (
     <Card onPress={() => router.push({ pathname: '/enter/[showId]', params: { showId: show.id } })}>
-      <Text style={{ fontSize: 17, fontWeight: '800', color: colors.navy }}>{show.name}</Text>
+      <Text style={{ fontSize: 17, fontFamily: fonts.heading, color: colors.navy }}>{show.name}</Text>
       <Muted>{[fairName, show.start_date ? date(show.start_date) : ''].filter(Boolean).join(' · ')}</Muted>
-      {show.entry_close_date ? <Text style={{ color: colors.amber, fontWeight: '700' }}>Entries close {date(show.entry_close_date)}</Text> : null}
+      {show.entry_close_date ? <Text style={{ color: colors.amber, fontFamily: fonts.bold }}>Entries close {date(show.entry_close_date)}</Text> : null}
     </Card>
   );
 }

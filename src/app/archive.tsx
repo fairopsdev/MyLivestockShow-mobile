@@ -8,6 +8,7 @@ import { useAccount } from '@/lib/data';
 import { date, entryTitle, money, placingText } from '@/lib/format';
 import { colors, radius, space } from '@/lib/theme';
 import type { Entry, Result } from '@/lib/types';
+import { fonts } from '@/lib/fonts';
 
 const TAG = {
   show: { label: 'Show', fg: colors.green, bg: colors.greenSoft },
@@ -134,10 +135,10 @@ function resultByEntryFor(results: Result[], entryId: string) {
 const s = StyleSheet.create({
   search: { height: 44, borderWidth: 1, borderColor: '#9AA5B6', borderRadius: radius.sm, paddingHorizontal: space.md, backgroundColor: '#fff', fontSize: 16, color: colors.text },
   yearRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', borderBottomWidth: 2, borderBottomColor: colors.navy, paddingBottom: 4, marginTop: space.sm },
-  year: { fontSize: 22, fontWeight: '800', color: colors.navy },
-  prem: { fontSize: 14, fontWeight: '700', color: colors.green },
+  year: { fontSize: 22, fontFamily: fonts.heading, color: colors.navy },
+  prem: { fontSize: 14, fontFamily: fonts.bold, color: colors.green },
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
-  title: { fontSize: 16, fontWeight: '800', color: colors.navy },
+  title: { fontSize: 16, fontFamily: fonts.heading, color: colors.navy },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingTop: 8, borderTopWidth: 0.5, borderTopColor: colors.line },
-  rowTitle: { fontSize: 15, fontWeight: '700', color: colors.text },
+  rowTitle: { fontSize: 15, fontFamily: fonts.bold, color: colors.text },
 });

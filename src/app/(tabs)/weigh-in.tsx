@@ -11,6 +11,7 @@ import { dateTime, entryTitle, weightTone } from '@/lib/format';
 import { colors, radius } from '@/lib/theme';
 import type { WeighEntry } from '@/lib/types';
 import { uploadPrivate } from '@/lib/upload';
+import { fonts } from '@/lib/fonts';
 
 export default function WeighIn() {
   const q = useWeighIn();
@@ -96,12 +97,12 @@ function WeighCard({ entry: e }: { entry: WeighEntry }) {
   return (
     <Card>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
-        <Text style={{ fontSize: 17, fontWeight: '800', color: colors.navy, flex: 1 }}>{entryTitle(e)}</Text>
-        {e.entry_number ? <Text style={{ fontWeight: '800', color: colors.muted }}>#{e.entry_number}</Text> : null}
+        <Text style={{ fontSize: 17, fontFamily: fonts.heading, color: colors.navy, flex: 1 }}>{entryTitle(e)}</Text>
+        {e.entry_number ? <Text style={{ fontFamily: fonts.heading, color: colors.muted }}>#{e.entry_number}</Text> : null}
       </View>
       <Muted>{[e.class_code, e.class_name].filter(Boolean).join(' ')}{e.exhibitor_name && e.animal_name ? ` · ${e.exhibitor_name}` : ''}</Muted>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        {has ? <Text style={{ fontSize: 22, fontWeight: '800', color: colors.navy }}>{e.weight} {unit}</Text> : null}
+        {has ? <Text style={{ fontSize: 22, fontFamily: fonts.heading, color: colors.navy }}>{e.weight} {unit}</Text> : null}
         <Badge label={tone.label} fg={tone.fg} bg={tone.bg} />
       </View>
 

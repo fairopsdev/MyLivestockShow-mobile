@@ -7,6 +7,7 @@ import { auth, errorText } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { WEB_URL } from '@/lib/config';
 import { colors } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 export default function SignUp() {
   const { confirmSignUp } = useAuth();
@@ -65,7 +66,7 @@ export default function SignUp() {
     return (
       <Screen>
         <Card>
-          <Text style={{ fontSize: 20, fontWeight: '800', color: colors.navy }}>Check your email</Text>
+          <Text style={{ fontSize: 20, fontFamily: fonts.heading, color: colors.navy }}>Check your email</Text>
           <Muted>We sent a code to {email.trim()}. Enter it to finish creating your account.</Muted>
           <Field label="Code" value={code} onChangeText={setCode} keyboardType="number-pad" autoComplete="one-time-code"
             textContentType="oneTimeCode" onSubmitEditing={verify} />
@@ -93,9 +94,9 @@ export default function SignUp() {
         <Button title="Create account" onPress={register} loading={busy} />
         <Muted style={{ textAlign: 'center' }}>
           By creating an account you agree to Fair Central&apos;s{' '}
-          <Text style={{ color: colors.navy, fontWeight: '700' }} onPress={() => WebBrowser.openBrowserAsync(`${WEB_URL}/terms`)}>terms</Text>
+          <Text style={{ color: colors.navy, fontFamily: fonts.bold }} onPress={() => WebBrowser.openBrowserAsync(`${WEB_URL}/terms`)}>terms</Text>
           {' '}and{' '}
-          <Text style={{ color: colors.navy, fontWeight: '700' }} onPress={() => WebBrowser.openBrowserAsync(`${WEB_URL}/privacy`)}>privacy policy</Text>.
+          <Text style={{ color: colors.navy, fontFamily: fonts.bold }} onPress={() => WebBrowser.openBrowserAsync(`${WEB_URL}/privacy`)}>privacy policy</Text>.
         </Muted>
       </Card>
     </Screen>

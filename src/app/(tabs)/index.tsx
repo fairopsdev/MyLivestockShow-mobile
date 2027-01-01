@@ -3,15 +3,20 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Countdown, IconCircle, daysUntil } from '@/components/brand';
 import { PostedClasses } from '@/components/PostedClasses';
+import { SaleNight } from '@/components/SaleNight';
 import { Badge, Button, Card, Empty, Loading, Muted, Row, Screen, SectionTitle, type IconName } from '@/components/ui';
 import { accountName } from '@/lib/api';
+import { useLayout } from '@/lib/appConfig';
+import { localToday } from '@/lib/archive';
 import { useAuth } from '@/lib/auth';
 import { useAccount, useConversations, useDocuments, useFairsData, useNotifications, useRings, useWeighIn } from '@/lib/data';
 import { useCurrentFair } from '@/lib/fair';
 import { ago, date, entryTitle, money, placingText } from '@/lib/format';
 import { pushPermission, registerForPush, type PushState } from '@/lib/push';
-import { colors, space } from '@/lib/theme';
+import { colors, radius, space } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 type Todo = { key: string; icon: IconName; color: string; title: string; subtitle: string; go: () => void };
 
@@ -90,6 +95,16 @@ export default function Home() {
   const fairNameOf = (id: string) => scope.find((f) => f.id === id)?.name || '';
   const first = accountName(user).first;
   const unread = notes.data?.unread || 0;
+  const layout = useLayout();
+  const today = localToday();
+  const nextShow = (account.data?.shows || [])
+    .filter((sh) => inView.has(sh.organization_id) && sh.start_date && (sh.end_date || sh.start_date).slice(0, 10) >= today)
+    .sort((a, b) => String(a.start_date).localeCompare(String(b.start_date)))[0];
+  const showEntries = nextShow ? entries.filter((e) => e.show_id === nextShow.id && !['cart', 'draft', 'withdrawn', 'scratched'].includes(e.status)) : [];
+  const animals = showEntries.filter((e) => e.kind !== 'creative').length;
+  const creative = showEntries.filter((e) => e.kind === 'creative').length;
+  const days = nextShow ? daysUntil(nextShow.start_date) ?? 0 : 0;
+  const fairOfShow = nextShow ? fairNameOf(nextShow.organization_id) || scope.find((f) => f.id === nextShow.organization_id)?.name || '' : '';
 
   return (
     <Screen refreshing={refreshing} onRefresh={refresh}>
@@ -112,6 +127,37 @@ export default function Home() {
         </Card>
       ) : null}
 
+      {layout.maintenance_message ? (
+        <Card accent="gold"><Text style={s.cardTitle}>Heads up</Text><Muted>{layout.maintenance_message}</Muted></Card>
+      ) : null}
+
+      {layout.sections.includes('next_show') && nextShow ? (
+        <View style={s.next} accessibilityLabel={`Next show: ${nextShow.name}`}>
+          <View style={{ height: 4, backgroundColor: colors.brandGold }} />
+          <View style={{ padding: space.lg, gap: space.md }}>
+            <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: space.md }}>
+              <View style={{ flex: 1 }}>
+                <View style={s.nextBadge}><Text style={s.nextBadgeText}>{days <= 0 ? 'SHOW TIME' : 'NEXT SHOW'}</Text></View>
+                <Text style={s.nextFair}>{fairOfShow || nextShow.name}</Text>
+                <Text style={s.nextSub}>{[fairOfShow ? nextShow.name : '', `${date(nextShow.start_date, { month: 'short', day: 'numeric' })}${nextShow.end_date && nextShow.end_date !== nextShow.start_date ? `–${date(nextShow.end_date, { month: 'short', day: 'numeric' })}` : ''}`].filter(Boolean).join(' · ')}</Text>
+              </View>
+              {days > 0 ? <Countdown days={days} /> : null}
+            </View>
+            <View style={{ flexDirection: 'row', gap: space.sm }}>
+              <View style={s.stat}><Text style={s.statNum}>{animals}</Text><Text style={s.statLabel}>{animals === 1 ? 'animal entered' : 'animals entered'}</Text></View>
+              {creative ? <View style={s.stat}><Text style={s.statNum}>{creative}</Text><Text style={s.statLabel}>creative arts</Text></View> : null}
+              {nextShow.weigh_in_enabled ? <View style={s.stat}><Text style={s.statNum}>{date(nextShow.start_date, { month: 'short', day: 'numeric' })}</Text><Text style={s.statLabel}>weigh-in</Text></View> : null}
+            </View>
+            <View style={{ flexDirection: 'row', gap: space.sm }}>
+              <Pressable onPress={() => router.navigate('/entries')} accessibilityRole="button" style={[s.nextBtn, { backgroundColor: colors.brandGold }]}><Text style={[s.nextBtnText, { color: colors.navy }]}>My entries</Text></Pressable>
+              <Pressable onPress={() => router.navigate({ pathname: '/live', params: { tab: 'ring' } })} accessibilityRole="button" style={[s.nextBtn, { borderWidth: 1, borderColor: 'rgba(255,255,255,0.4)' }]}><Text style={[s.nextBtnText, { color: '#fff' }]}>The ring</Text></Pressable>
+            </View>
+          </View>
+        </View>
+      ) : null}
+
+      {layout.sections.includes('sale') ? <SaleNight /> : null}
+
       {upNext.map((c) => (
         <Card key={`${c.ring_id}-${c.class_id}`} onPress={() => router.navigate({ pathname: '/live', params: { tab: 'ring' } })}
           accent="gold" style={c.state === 'in_ring' ? s.inRing : s.onDeck}>
@@ -127,13 +173,20 @@ export default function Home() {
 
       <PostedClasses rows={account.data?.posted_classes || []} fairs={account.data?.fairs || []} />
 
-      <SectionTitle>To do</SectionTitle>
+      <SectionTitle>Needs your attention</SectionTitle>
       {account.isLoading ? (
         <Loading />
       ) : todos.length ? (
-        <Card style={{ padding: 0 }}>
+        <Card accent="gold" style={{ padding: 0 }}>
           {todos.map((t, i) => (
-            <Row key={t.key} icon={t.icon} iconColor={t.color} title={t.title} subtitle={t.subtitle} onPress={t.go} last={i === todos.length - 1} />
+            <Pressable key={t.key} onPress={t.go} accessibilityRole="button" style={({ pressed }) => [s.todo, i < todos.length - 1 && s.rowLine, pressed && { opacity: 0.7 }]}>
+              <IconCircle name={t.icon} bg={`${t.color}1A`} fg={t.color} size={38} />
+              <View style={{ flex: 1 }}>
+                <Text style={s.todoTitle}>{t.title}</Text>
+                {t.subtitle ? <Muted style={{ fontSize: 13 }} numberOfLines={2}>{t.subtitle}</Muted> : null}
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={colors.faint} />
+            </Pressable>
           ))}
         </Card>
       ) : (
@@ -230,18 +283,30 @@ export default function Home() {
 
 const s = StyleSheet.create({
   hello: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  helloText: { fontSize: 26, fontWeight: '800', color: colors.navy, letterSpacing: -0.4 },
+  helloText: { fontSize: 26, fontFamily: fonts.heading, color: colors.navy, letterSpacing: -0.4 },
   bell: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.line },
   dot: { position: 'absolute', top: -2, right: -2, minWidth: 20, height: 20, borderRadius: 10, backgroundColor: colors.red, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
-  dotText: { color: '#fff', fontSize: 11, fontWeight: '800' },
-  cardTitle: { fontSize: 17, fontWeight: '800', color: colors.navy },
+  dotText: { color: '#fff', fontSize: 11, fontFamily: fonts.heading },
+  cardTitle: { fontSize: 17, fontFamily: fonts.heading, color: colors.navy },
   inRing: { backgroundColor: colors.navy, borderColor: colors.navy },
   onDeck: { backgroundColor: colors.goldSoft, borderColor: colors.gold },
-  upLabel: { fontSize: 12, fontWeight: '800', letterSpacing: 1 },
-  upClass: { fontSize: 22, fontWeight: '800' },
-  more: { color: colors.navy, fontWeight: '700', fontSize: 14 },
+  upLabel: { fontSize: 12, fontFamily: fonts.heading, letterSpacing: 1 },
+  upClass: { fontSize: 22, fontFamily: fonts.heading },
+  more: { color: colors.navy, fontFamily: fonts.bold, fontSize: 14 },
   premRow: { padding: space.md, gap: 2 },
   rowLine: { borderBottomWidth: 0.5, borderBottomColor: colors.line },
-  premShow: { flex: 1, fontSize: 16, fontWeight: '700', color: colors.navy },
-  premTotal: { fontSize: 16, fontWeight: '800', color: colors.green },
+  premShow: { flex: 1, fontSize: 16, fontFamily: fonts.bold, color: colors.navy },
+  premTotal: { fontSize: 16, fontFamily: fonts.heading, color: colors.green },
+  next: { borderRadius: 14, overflow: 'hidden', backgroundColor: colors.navy, shadowColor: colors.navy, shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 4 },
+  nextBadge: { alignSelf: 'flex-start', backgroundColor: colors.brandGold, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4, marginBottom: 8 },
+  nextBadgeText: { color: colors.navy, fontSize: 12, fontFamily: fonts.black, letterSpacing: 0.4 },
+  nextFair: { color: '#fff', fontSize: 20, fontFamily: fonts.heading },
+  nextSub: { color: '#C9D6EA', fontSize: 14, marginTop: 2 },
+  stat: { flex: 1, padding: space.sm, borderRadius: radius.sm, backgroundColor: 'rgba(255,255,255,0.08)' },
+  statNum: { color: '#fff', fontSize: 17, fontFamily: fonts.heading },
+  statLabel: { color: '#C9D6EA', fontSize: 12 },
+  nextBtn: { flex: 1, height: 46, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center' },
+  nextBtnText: { fontSize: 15, fontFamily: fonts.black },
+  todo: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.md, paddingHorizontal: 14 },
+  todoTitle: { fontSize: 15, fontFamily: fonts.heading, color: colors.navy },
 });

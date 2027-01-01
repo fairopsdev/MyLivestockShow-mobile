@@ -10,6 +10,7 @@ import { useAccount } from '@/lib/data';
 import { money } from '@/lib/format';
 import { colors, radius, space } from '@/lib/theme';
 import type { Entry } from '@/lib/types';
+import { fonts } from '@/lib/fonts';
 
 // Entries at every fair, a heading per fair, for shows coming up or under
 // way. A week after a show's last day it moves to Archive. A fair with
@@ -76,9 +77,9 @@ export default function Entries() {
 
 const s = StyleSheet.create({
   fairRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: space.sm, marginTop: space.sm },
-  fair: { fontSize: 20, fontWeight: '800', color: colors.navy, flexShrink: 1 },
-  tag: { backgroundColor: colors.red, color: '#fff', fontSize: 12, fontWeight: '800', paddingHorizontal: 10, paddingVertical: 3, borderRadius: radius.pill, overflow: 'hidden' },
-  cartTitle: { fontWeight: '800', color: colors.amber, fontSize: 16 },
-  show: { fontSize: 13, fontWeight: '800', color: colors.muted, textTransform: 'uppercase', letterSpacing: 1 },
-  archive: { color: colors.brandBlue, fontWeight: '700', fontSize: 15, textAlign: 'center', paddingVertical: space.md },
+  fair: { fontSize: 20, fontFamily: fonts.heading, color: colors.navy, flexShrink: 1 },
+  tag: { backgroundColor: colors.red, color: '#fff', fontSize: 12, fontFamily: fonts.heading, paddingHorizontal: 10, paddingVertical: 3, borderRadius: radius.pill, overflow: 'hidden' },
+  cartTitle: { fontFamily: fonts.heading, color: colors.amber, fontSize: 16 },
+  show: { fontSize: 13, fontFamily: fonts.heading, color: colors.muted, textTransform: 'uppercase', letterSpacing: 1 },
+  archive: { color: colors.brandBlue, fontFamily: fonts.bold, fontSize: 15, textAlign: 'center', paddingVertical: space.md },
 });

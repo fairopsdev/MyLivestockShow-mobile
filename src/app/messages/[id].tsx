@@ -9,6 +9,7 @@ import { call, errorText } from '@/lib/api';
 import { keys, useThread } from '@/lib/data';
 import { dateTime } from '@/lib/format';
 import { colors, radius, space } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 export default function Thread() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -52,7 +53,7 @@ export default function Thread() {
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={90}>
       <ScrollView ref={scroll} contentContainerStyle={{ padding: space.lg, gap: space.md }} onContentSizeChange={() => scroll.current?.scrollToEnd({ animated: false })}>
-        <Text style={{ fontSize: 20, fontWeight: '800', color: colors.navy }}>{conv.subject}</Text>
+        <Text style={{ fontSize: 20, fontFamily: fonts.heading, color: colors.navy }}>{conv.subject}</Text>
         {q.data!.messages.map((m) => {
           const me = m.author_type === 'requester';
           return (
@@ -78,7 +79,7 @@ const s = StyleSheet.create({
   bubble: { maxWidth: '85%', padding: space.md, borderRadius: radius.lg, gap: 4 },
   me: { alignSelf: 'flex-end', backgroundColor: colors.navy, borderBottomRightRadius: 4 },
   them: { alignSelf: 'flex-start', backgroundColor: '#fff', borderWidth: 1, borderColor: colors.line, borderBottomLeftRadius: 4 },
-  author: { fontSize: 13, fontWeight: '800', color: colors.navy },
+  author: { fontSize: 13, fontFamily: fonts.heading, color: colors.navy },
   time: { fontSize: 12, color: colors.faint },
   composer: { backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: colors.line, padding: space.md, gap: space.sm },
   input: { minHeight: 44, maxHeight: 140, borderWidth: 1, borderColor: colors.line, borderRadius: radius.md, padding: space.md, fontSize: 16, color: colors.text },

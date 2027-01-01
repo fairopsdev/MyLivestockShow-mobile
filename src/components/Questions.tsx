@@ -8,6 +8,7 @@ import { Button, Field, Muted, Notice } from '@/components/ui';
 import { errorText } from '@/lib/api';
 import { colors, radius } from '@/lib/theme';
 import { uploadPrivate, type UploadedFile } from '@/lib/upload';
+import { fonts } from '@/lib/fonts';
 
 // A show's own entry-form questions (the fields staff set up in Fair Central).
 export type Question = {
@@ -40,7 +41,7 @@ export function Questions({
           case 'boolean':
             return (
               <View key={q.field_key} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                <Text style={{ flex: 1, fontSize: 15, fontWeight: '700', color: colors.navy }}>{label}</Text>
+                <Text style={{ flex: 1, fontSize: 15, fontFamily: fonts.bold, color: colors.navy }}>{label}</Text>
                 <Switch value={!!v} onValueChange={(x) => onChange(q.field_key, x)} trackColor={{ true: colors.navy, false: colors.line }} />
               </View>
             );
@@ -48,12 +49,12 @@ export function Questions({
             const opts = String(q.options || '').split(',').map((o) => o.trim()).filter(Boolean);
             return (
               <View key={q.field_key} style={{ gap: 6 }}>
-                <Text style={{ fontSize: 14, fontWeight: '700', color: colors.navy }}>{label}</Text>
+                <Text style={{ fontSize: 14, fontFamily: fonts.bold, color: colors.navy }}>{label}</Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                   {opts.map((o) => (
                     <Pressable key={o} onPress={() => onChange(q.field_key, o)}
                       style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: radius.pill, borderWidth: 1, borderColor: v === o ? colors.navy : colors.line, backgroundColor: v === o ? colors.navy : '#fff' }}>
-                      <Text style={{ color: v === o ? '#fff' : colors.navy, fontWeight: '600' }}>{o}</Text>
+                      <Text style={{ color: v === o ? '#fff' : colors.navy, fontFamily: fonts.bold }}>{o}</Text>
                     </Pressable>
                   ))}
                 </View>
@@ -112,7 +113,7 @@ function FileQuestion({
 
   return (
     <View style={{ gap: 8 }}>
-      <Text style={{ fontSize: 14, fontWeight: '700', color: colors.navy }}>{label}</Text>
+      <Text style={{ fontSize: 14, fontFamily: fonts.bold, color: colors.navy }}>{label}</Text>
       {q.help_text ? <Muted>{q.help_text}</Muted> : null}
       {files.map((f, i) => (
         <View key={f.file_uri} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: radius.md, backgroundColor: colors.bg }}>

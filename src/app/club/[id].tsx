@@ -7,6 +7,7 @@ import { Button, Card, ChoiceList, Loading, Muted, Notice, Screen, SectionTitle,
 import { call, errorText } from '@/lib/api';
 import { keys } from '@/lib/data';
 import { colors } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 type Share = 'none' | 'view' | 'manage';
 type Sharing = { exhibitor: { id: string; name: string; club_id: string; club_share: Share }; club: { name: string; leaders: string[] } | null };
@@ -60,7 +61,7 @@ export default function ClubPicker() {
 
   return (
     <Screen>
-      <Text style={{ fontSize: 20, fontWeight: '800', color: colors.navy }}>{ex.name}</Text>
+      <Text style={{ fontSize: 20, fontFamily: fonts.heading, color: colors.navy }}>{ex.name}</Text>
       {sharing.data?.club?.leaders.length ? <Muted>Leaders of {sharing.data.club.name}: {sharing.data.club.leaders.join(', ')}</Muted> : null}
 
       <SectionTitle>Club</SectionTitle>

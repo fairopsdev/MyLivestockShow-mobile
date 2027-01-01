@@ -14,6 +14,7 @@ import { ageRange, groupSettings, placeExhibitor } from '@/lib/exhibitorGroups';
 import { date, money } from '@/lib/format';
 import { colors, radius } from '@/lib/theme';
 import type { Animal, Exhibitor, Fair, Show } from '@/lib/types';
+import { fonts } from '@/lib/fonts';
 
 type Wizard = {
   fair: Fair; show: Show; exhibitors: (Exhibitor & { special_group?: string })[]; departments: any[]; divisions: any[]; classes: any[];
@@ -221,7 +222,7 @@ export default function NewEntry() {
   return (
     <Screen footer={footer}>
       <View>
-        <Text style={{ fontSize: 20, fontWeight: '800', color: colors.navy }}>{w.show.name}</Text>
+        <Text style={{ fontSize: 20, fontFamily: fonts.heading, color: colors.navy }}>{w.show.name}</Text>
         <Muted>{w.fair.name}{w.show.entry_close_date ? ` · Entries close ${date(w.show.entry_close_date)}` : ''}</Muted>
         {presetKind ? <Muted>{KIND_LABEL[presetKind]} entry</Muted> : null}
       </View>
@@ -261,7 +262,7 @@ export default function NewEntry() {
                   <Ionicons name={KIND_UI[k].icon} size={20} color="#fff" />
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
-                  <Text style={{ fontSize: 17, fontWeight: '800', color: colors.navy }}>{KIND_LABEL[k]}</Text>
+                  <Text style={{ fontSize: 17, fontFamily: fonts.heading, color: colors.navy }}>{KIND_LABEL[k]}</Text>
                   <Muted>{KIND_UI[k].blurb}</Muted>
                   {names.length ? <Muted style={{ fontSize: 13 }}>{names.slice(0, 4).join(', ')}{names.length > 4 ? ` and ${names.length - 4} more` : ''}</Muted> : null}
                 </View>
@@ -346,14 +347,14 @@ export default function NewEntry() {
               ) : null}
               {groups.special_groups.length ? (
                 <>
-                  <Text style={{ fontWeight: '800', color: colors.navy }}>Is this exhibitor entering in a special group?</Text>
+                  <Text style={{ fontFamily: fonts.heading, color: colors.navy }}>Is this exhibitor entering in a special group?</Text>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                     {['', ...groups.special_groups].map((g) => {
                       const on = chosenSpecial === g;
                       return (
                         <Pressable key={g || 'none'} onPress={() => setSpecial(g)} accessibilityRole="radio" accessibilityState={{ checked: on }}
                           style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: radius.pill, borderWidth: 1, borderColor: on ? colors.navy : colors.line, backgroundColor: on ? colors.navy : '#fff' }}>
-                          <Text style={{ fontWeight: '700', color: on ? '#fff' : colors.navy }}>{g || 'No'}</Text>
+                          <Text style={{ fontFamily: fonts.bold, color: on ? '#fff' : colors.navy }}>{g || 'No'}</Text>
                         </Pressable>
                       );
                     })}
@@ -363,7 +364,7 @@ export default function NewEntry() {
               ) : null}
               {placed && (placed.age_group || placed.special_group || placed.age != null) ? (
                 <Muted>
-                  Entered as: <Text style={{ fontWeight: '800', color: colors.navy }}>{[placed.age_group, placed.special_group].filter(Boolean).join(' · ') || '—'}</Text>
+                  Entered as: <Text style={{ fontFamily: fonts.heading, color: colors.navy }}>{[placed.age_group, placed.special_group].filter(Boolean).join(' · ') || '—'}</Text>
                   {placed.age != null ? ` (age ${placed.age})` : ''}
                 </Muted>
               ) : null}
@@ -376,7 +377,7 @@ export default function NewEntry() {
             <Card>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontWeight: '800', color: colors.navy }}>Also enter showmanship</Text>
+                  <Text style={{ fontFamily: fonts.heading, color: colors.navy }}>Also enter showmanship</Text>
                   <Muted>{money(sm.entry_fee)} · age group from the exhibitor&apos;s birth date</Muted>
                 </View>
                 <Switch value={smOptIn} onValueChange={setSmOptIn} trackColor={{ true: colors.navy, false: colors.line }} />
@@ -426,7 +427,7 @@ function Progress({ labels, step }: { labels: string[]; step: number }) {
       {labels.map((s, i) => (
         <View key={s} style={{ flex: 1, gap: 4 }}>
           <View style={{ height: 4, borderRadius: 2, backgroundColor: i <= step ? colors.navy : colors.line }} />
-          <Text style={{ fontSize: 10, fontWeight: '700', color: i === step ? colors.navy : colors.faint }} numberOfLines={1}>{s}</Text>
+          <Text style={{ fontSize: 10, fontFamily: fonts.bold, color: i === step ? colors.navy : colors.faint }} numberOfLines={1}>{s}</Text>
         </View>
       ))}
     </View>
@@ -438,7 +439,7 @@ function Line({ k, v }: { k: string; v?: string | null }) {
   return (
     <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12, paddingVertical: 4 }}>
       <Muted>{k}</Muted>
-      <Text style={{ flex: 1, textAlign: 'right', fontWeight: '700', color: colors.navy }}>{v}</Text>
+      <Text style={{ flex: 1, textAlign: 'right', fontFamily: fonts.bold, color: colors.navy }}>{v}</Text>
     </View>
   );
 }

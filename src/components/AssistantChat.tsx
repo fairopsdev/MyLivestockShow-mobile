@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { errorText } from '@/lib/api';
 import { Markdown } from '@/lib/markdown';
 import { colors, radius, space } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 export type ChatReply = { answer: string; used?: string[]; chat_id?: string; failed?: boolean; suggest_human?: boolean };
 type Msg = { role: 'user' | 'assistant'; content: string; used?: string[]; human?: boolean };
@@ -138,7 +139,7 @@ const s = StyleSheet.create({
   used: { flexDirection: 'row', alignItems: 'center', gap: 4, borderTopWidth: 1, borderTopColor: colors.line, paddingTop: 6 },
   usedText: { fontSize: 12, color: colors.muted, flex: 1 },
   human: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', backgroundColor: colors.bg, borderRadius: radius.sm, paddingHorizontal: 10, paddingVertical: 6 },
-  humanText: { fontSize: 13, fontWeight: '800', color: colors.navy },
+  humanText: { fontSize: 13, fontFamily: fonts.heading, color: colors.navy },
   examples: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   example: { borderWidth: 1, borderColor: '#B9CDE8', backgroundColor: '#fff', borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 8 },
   exampleText: { fontSize: 14, color: colors.navy },
@@ -147,6 +148,6 @@ const s = StyleSheet.create({
   input: { flex: 1, minHeight: 44, maxHeight: 120, borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, paddingHorizontal: space.md, paddingVertical: 10, fontSize: 16, color: colors.text },
   send: { width: 44, height: 44, borderRadius: radius.md, backgroundColor: colors.blue, alignItems: 'center', justifyContent: 'center' },
   footRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  footLink: { fontSize: 13, fontWeight: '700', color: colors.blue },
+  footLink: { fontSize: 13, fontFamily: fonts.bold, color: colors.blue },
   foot: { fontSize: 12, color: colors.muted },
 });

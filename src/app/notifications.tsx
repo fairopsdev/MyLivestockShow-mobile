@@ -9,6 +9,7 @@ import { keys, useNotifications } from '@/lib/data';
 import { ago } from '@/lib/format';
 import { openFromNotification } from '@/lib/links';
 import { colors } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 export default function NotificationsScreen() {
   const qc = useQueryClient();
@@ -44,7 +45,7 @@ export default function NotificationsScreen() {
           <Card accent={n.read ? 'blue' : 'gold'} style={!n.read ? { borderColor: colors.gold, backgroundColor: '#FFFDF6' } : undefined}>
             <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
               {!n.read ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.gold }} /> : null}
-              <Text style={{ flex: 1, fontSize: 16, fontWeight: '800', color: colors.navy }}>{n.title}</Text>
+              <Text style={{ flex: 1, fontSize: 16, fontFamily: fonts.heading, color: colors.navy }}>{n.title}</Text>
               <Muted>{ago(n.created_date)}</Muted>
             </View>
             {n.body ? <Muted>{n.body}</Muted> : null}

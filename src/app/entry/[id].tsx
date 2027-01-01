@@ -8,6 +8,7 @@ import { call, errorText } from '@/lib/api';
 import { keys, useAccount, useFair } from '@/lib/data';
 import { date, entryTitle, entryTone, money, placingText, weightTone } from '@/lib/format';
 import { colors } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 export default function EntryDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -56,8 +57,8 @@ export default function EntryDetail() {
     <Screen refreshing={account.isRefetching || fair.isRefetching} onRefresh={() => { account.refetch(); fair.refetch(); }}>
       <Card>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-          <Text style={{ fontSize: 24, fontWeight: '800', color: colors.navy, flex: 1 }}>{entryTitle(e)}</Text>
-          {e.entry_number ? <Text style={{ fontSize: 18, fontWeight: '800', color: colors.muted }}>#{e.entry_number}</Text> : null}
+          <Text style={{ fontSize: 24, fontFamily: fonts.heading, color: colors.navy, flex: 1 }}>{entryTitle(e)}</Text>
+          {e.entry_number ? <Text style={{ fontSize: 18, fontFamily: fonts.heading, color: colors.muted }}>#{e.entry_number}</Text> : null}
         </View>
         <Badge label={tone.label} fg={tone.fg} bg={tone.bg} />
         {e.status === 'needs_correction' ? (
@@ -67,8 +68,8 @@ export default function EntryDetail() {
 
       {e.result ? (
         <Card accent="gold" style={{ backgroundColor: colors.goldSoft, borderColor: colors.gold }}>
-          <Text style={{ fontSize: 13, fontWeight: '800', letterSpacing: 1, color: colors.navy }}>RESULT</Text>
-          <Text style={{ fontSize: 26, fontWeight: '800', color: colors.navy }}>{placingText(e.result)}</Text>
+          <Text style={{ fontSize: 13, fontFamily: fonts.heading, letterSpacing: 1, color: colors.navy }}>RESULT</Text>
+          <Text style={{ fontSize: 26, fontFamily: fonts.heading, color: colors.navy }}>{placingText(e.result)}</Text>
           {e.result.premium ? <Muted>Premium {money(e.result.premium)}</Muted> : null}
           {e.result.comments ? <Muted>{e.result.comments}</Muted> : null}
         </Card>
@@ -87,7 +88,7 @@ export default function EntryDetail() {
       <SectionTitle>Weight</SectionTitle>
       <Card onPress={() => router.navigate('/weigh-in')}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text style={{ fontSize: 22, fontWeight: '800', color: colors.navy }}>{e.weight != null ? `${e.weight} lb` : '—'}</Text>
+          <Text style={{ fontSize: 22, fontFamily: fonts.heading, color: colors.navy }}>{e.weight != null ? `${e.weight} lb` : '—'}</Text>
           <Badge label={w.label} fg={w.fg} bg={w.bg} />
         </View>
         <Muted>Tap to open weigh-in.</Muted>
@@ -95,12 +96,12 @@ export default function EntryDetail() {
 
       <SectionTitle>Fees</SectionTitle>
       <Card style={{ padding: 0 }}>
-        <Row title="Entry fee" right={<Text style={{ fontWeight: '700', color: colors.navy }}>{money(fee)}</Text>} last={!e.late_fee && !e.payment} />
-        {e.late_fee ? <Row title="Includes late fee" right={<Text style={{ color: colors.amber, fontWeight: '700' }}>{money(e.late_fee)}</Text>} last={!e.payment} /> : null}
+        <Row title="Entry fee" right={<Text style={{ fontFamily: fonts.bold, color: colors.navy }}>{money(fee)}</Text>} last={!e.late_fee && !e.payment} />
+        {e.late_fee ? <Row title="Includes late fee" right={<Text style={{ color: colors.amber, fontFamily: fonts.bold }}>{money(e.late_fee)}</Text>} last={!e.payment} /> : null}
         {e.payment ? (
           <Row title={e.payment.status === 'paid' ? 'Paid' : e.payment.method === 'pay_at_check_in' ? 'Pay at check-in' : 'Payment'}
             subtitle={e.payment.order_number ? `Order ${e.payment.order_number}` : undefined}
-            right={<Text style={{ fontWeight: '700', color: e.payment.status === 'paid' ? colors.green : colors.amber }}>{money(e.payment.amount_paid || e.payment.total)}</Text>} last />
+            right={<Text style={{ fontFamily: fonts.bold, color: e.payment.status === 'paid' ? colors.green : colors.amber }}>{money(e.payment.amount_paid || e.payment.total)}</Text>} last />
         ) : null}
       </Card>
 

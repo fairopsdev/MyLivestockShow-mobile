@@ -8,6 +8,7 @@ import { Button, Card, Field, Loading, Muted, Notice } from '@/components/ui';
 import { call, errorText } from '@/lib/api';
 import { WEB_URL } from '@/lib/config';
 import { colors, space } from '@/lib/theme';
+import { fonts } from '@/lib/fonts';
 
 // Help inside the app. Fair staff (when Fair Central has turned it on for
 // them) get the assistant, which also looks up their fair's records; everyone
@@ -55,7 +56,7 @@ export default function Help() {
       {m.kind === 'none' ? (
         <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.md }}>
           <Card>
-            <Text style={{ fontSize: 17, fontWeight: '800', color: colors.navy }}>How can we help?</Text>
+            <Text style={{ fontSize: 17, fontFamily: fonts.heading, color: colors.navy }}>How can we help?</Text>
             <Muted>Read the help center, or send us a message and Fair Central will reply by email.</Muted>
             <Button title="Open the help center" icon="book-outline" variant="secondary" onPress={() => open('/help')} />
             <Button title="Talk to a person" icon="person-circle-outline" onPress={() => setHandoff('')} />
@@ -111,7 +112,7 @@ function Handoff({ transcript, onClose }: { transcript: string | null; onClose: 
     <Modal visible={open} animationType="slide" presentationStyle="pageSheet" onRequestClose={close}>
       <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.md }} keyboardShouldPersistTaps="handled">
-          <Text style={{ fontSize: 22, fontWeight: '800', color: colors.navy }}>Send this to our team</Text>
+          <Text style={{ fontSize: 22, fontFamily: fonts.heading, color: colors.navy }}>Send this to our team</Text>
           {done ? (
             <>
               <Notice tone="success">Sent as {done}. Someone from Fair Central will reply by email.</Notice>
