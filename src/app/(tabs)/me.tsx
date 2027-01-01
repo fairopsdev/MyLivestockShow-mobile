@@ -10,6 +10,7 @@ import { WEB_URL } from '@/lib/config';
 import { useAccount, useConversations, useDocuments, useNotifications } from '@/lib/data';
 import { colors } from '@/lib/theme';
 import { fonts } from '@/lib/fonts';
+import { DemoPersonas } from '@/components/DemoPersonas';
 
 export default function Me() {
   const { user, signOut } = useAuth();
@@ -44,6 +45,7 @@ export default function Me() {
         <Row icon="options" title="Notification settings" subtitle="Choose what your phone alerts you about" onPress={() => router.push('/settings/notifications')} last />
       </Card>
 
+      <DemoPersonas />
       <SectionTitle>More</SectionTitle>
       <Card style={{ padding: 0 }}>
         <Row icon="globe" title="Open Fair Central on the web" onPress={() => WebBrowser.openBrowserAsync(`${WEB_URL}/account`)} />

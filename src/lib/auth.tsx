@@ -16,6 +16,8 @@ type AuthValue = {
   /** After sign-up: confirm the emailed code, which signs the person in. */
   confirmSignUp: (email: string, code: string, firstName: string, lastName: string) => Promise<void>;
   signOut: () => Promise<void>;
+  /** Demo personas: swap to another sign-in, clearing what the app had loaded. */
+  switchAccount: (token: string) => Promise<void>;
   refreshUser: () => Promise<void>;
 };
 
@@ -79,6 +81,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await call('exhibitorPortal', { action: 'saveAccount', account: { first_name: firstName.trim(), last_name: lastName.trim() } }).catch(() => null);
       await finish(res.access_token);
     },
+    switchAccount: async (token) => {
+      qc.clear();
+      await finish(token);
+    },
     signOut: async () => {
       await unregisterPush().catch(() => null);
       await clear();
@@ -86,7 +92,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     refreshUser: async () => {
       setUser(await auth.me());
     },
-  }), [status, user, finish, clear]);
+  }), [status, user, finish, clear, qc]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
